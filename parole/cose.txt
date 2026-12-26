@@ -298,6 +298,7 @@ algesimetro
 algol
 algometro
 aliante
+alidafata
 alimentari
 alimentazione
 alimento
@@ -439,6 +440,8 @@ anemonenemorosa
 anemoscopio
 aneto
 aneurina
+anfibi
+anfibio
 anfiteatro
 anfora
 anfratto
@@ -471,6 +474,7 @@ annuario
 ano
 anodo
 anona
+anorak
 anta
 antares
 antefissa
@@ -497,6 +501,7 @@ antineutrino
 antineutrone
 antiparticella
 antipasto
+antipioggia
 antiprotone
 antiquariato
 antirrhinummajus
@@ -686,6 +691,7 @@ asclepiade
 asco
 ascocarpo
 ascorbina
+ascot
 asfaltatura
 asfalto
 asfodelo
@@ -783,6 +789,7 @@ aula
 aulaparlamentare
 auricola
 auricolare
+auricolari
 auto
 autoambulanza
 autoarticolato
@@ -862,6 +869,7 @@ avvolgibile
 azalea
 baba
 babaco
+babbucce
 babbuccia
 babele
 babordo
@@ -913,6 +921,8 @@ balestro
 balla
 ballatoio
 balle
+ballerina
+ballerine
 ballo
 balloon
 ballotanigra
@@ -1016,6 +1026,8 @@ barrieracorallina
 barroccino
 barroccio
 basamento
+baschetto
+basco
 bascula
 basculacommerciale
 base
@@ -1113,6 +1125,7 @@ bergamotto
 berlina
 bermuda
 berretta
+berrettino
 berretto
 berrettodacacciatore
 berrettodaprete
@@ -1180,6 +1193,7 @@ bieta
 bietola
 bietolacomune
 bietolonerosso
+bigiotteria
 biglia
 bigliardino
 bigliardo
@@ -1269,6 +1283,7 @@ boccolo
 bocconcino
 boccone
 bodino
+body
 boiler
 bolero
 bolla
@@ -1290,6 +1305,7 @@ bombafumogena
 bombah
 bombarda
 bombardone
+bomber
 bombetta
 bombola
 bombolaspray
@@ -1305,6 +1321,7 @@ boomerang
 boote
 boragoofficinalis
 borchia
+borchie
 bordatura
 bordello
 bordino
@@ -1366,6 +1383,7 @@ bovindo
 bowling
 bowwindow
 box
+boxer
 bozza
 bozzaincolonna
 bozzetto
@@ -1375,8 +1393,10 @@ braca
 bracciale
 braccialetto
 braccio
+braccioli
 bracciolisalvagente
 bracciolo
+brache
 braciere
 braciola
 branca
@@ -1389,6 +1409,7 @@ brano
 brascaincrespata
 brascanodosa
 brasile
+brasiliana
 brassicanapus
 brassicanigra
 brassicaoleracea
@@ -1483,6 +1504,7 @@ burchio
 bureau
 buretta
 burnus
+burqa
 burrato
 burriera
 burro
@@ -1497,8 +1519,10 @@ bussolo
 bussolotto
 busta
 bustaafinestra
+bustier
 bustina
 bustinadite
+bustino
 busto
 buttata
 butto
@@ -1600,6 +1624,7 @@ callo
 callunavulgaris
 calorifero
 calorimetro
+calosce
 caloscia
 calotta
 calottacranica
@@ -1620,7 +1645,11 @@ calzascarpe
 calzatoia
 calzatoio
 calzatura
+calze
 calzetta
+calzettone
+calzettoni
+calzini
 calzino
 calzoleria
 calzolo
@@ -1669,6 +1698,7 @@ camiciadasera
 camiciadiforza
 camicino
 camiciola
+camicione
 camiciotto
 caminetto
 caminiera
@@ -1717,6 +1747,7 @@ campeccio
 campeggiamento
 campeggio
 camper
+camperos
 campo
 campoaereonautico
 campoaviatorio
@@ -1827,6 +1858,8 @@ capolavoro
 capolino
 caposaldo
 capote
+cappa
+cappadamago
 capparisspinosa
 cappella
 cappellaccio
@@ -1836,6 +1869,7 @@ cappelletto
 cappelliera
 cappellini
 cappellinidelletorbiere
+cappellino
 cappello
 cappellodifeltro
 cappero
@@ -2027,6 +2061,7 @@ cascio
 casciu
 casco
 cascocoloniale
+cascodamoto
 caseggiato
 casella
 casellapostale
@@ -2141,6 +2176,7 @@ caviale
 cavicchio
 caviglia
 cavigliatoio
+cavigliera
 cavita
 cavitaanatomica
 cavitaoculare
@@ -2377,6 +2413,7 @@ chiusura
 chiusuraermetica
 chrysanthemumsegetum
 ciabatta
+ciabatte
 ciac
 cialda
 ciambella
@@ -2549,6 +2586,7 @@ cloaca
 cloche
 clorurodisodio
 club
+clutch
 cneoro
 coagulo
 coca
@@ -2573,6 +2611,7 @@ coda
 codadicavallo
 codaditopocomune
 codadorsale
+codino
 codolinacomune
 codolo
 coeloglossumviride
@@ -2598,6 +2637,7 @@ colino
 colla
 collage
 collana
+collanina
 collant
 collare
 collarina
@@ -2792,10 +2832,12 @@ coppola
 copra
 copricapo
 copricatena
+copricostume
 copriletto
 coprimaterasso
 coprimozzo
 coprischienale
+coprispalle
 copriteiera
 coque
 corallorhizatrifida
@@ -2855,6 +2897,7 @@ coronagentilizia
 coronamento
 coronanobiliare
 coronaria
+coroncina
 coronillavaria
 corpetto
 corpo
@@ -2912,6 +2955,7 @@ costruzioneinmuratura
 costume
 costumedabagno
 costumeintero
+costumino
 cote
 cotenna
 cotile
@@ -3008,6 +3052,7 @@ crochet
 crociera
 crocifisso
 croco
+crocs
 crogiolo
 croissant
 cromosoma
@@ -3060,13 +3105,16 @@ cuffia
 cuffiadabagno
 cuffiadadoccia
 cuffiaradicale
+cuffie
 cuffietta
+cuffiette
 culaccio
 culatta
 culdesac
 culdisacco
 culla
 culmo
+culotte
 cumino
 cuminotedesco
 cumulodineve
@@ -3141,6 +3189,7 @@ declinometro
 declivio
 declivita
 decodificatore
+decollete
 decorazione
 decoro
 dedalo
@@ -3166,6 +3215,7 @@ dentedileone
 dentedileoneramoso
 denteincisivo
 dentevelenifero
+dentidavampiro
 dentiera
 dentifricio
 dentina
@@ -3251,6 +3301,7 @@ direttissimo
 dirigibile
 diritta
 diritto
+dirndl
 dirupamento
 dirupato
 dirupo
@@ -3319,8 +3370,10 @@ dolmen
 domino
 dondolo
 dopobarba
+doposci
 doppiaggio
 doppione
+doppiopetto
 doratura
 dorellacoltivata
 dormitorio
@@ -3354,6 +3407,7 @@ drupa
 dryopterisdilatata
 dryopterisfilixmas
 duepezzi
+dufflecoat
 duna
 duodeno
 duomo
@@ -3377,6 +3431,7 @@ ecballiumelaterium
 echiumvulgare
 ecogoniometro
 ecometro
+ecopelliccia
 ecoscandaglio
 ectoderma
 edamame
@@ -3602,6 +3657,7 @@ esofago
 esoreattore
 esoscheletro
 espadrillas
+espadrille
 espadrilles
 esplosivoadaltopotenziale
 esportazione
@@ -3740,6 +3796,7 @@ fede
 fedelini
 fedenuziale
 federa
+fedina
 fegatino
 fegato
 feijoa
@@ -3768,6 +3825,7 @@ feretro
 feritoia
 fermacapelli
 fermacarte
+fermacoda
 fermacravatta
 fermacravatte
 fermaglio
@@ -3993,6 +4051,7 @@ forchetta
 forchettone
 forcina
 forcinapercapelli
+forcine
 forcipe
 forcola
 forcone
@@ -4109,6 +4168,7 @@ fronda
 frontale
 frontalino
 fronte
+frontino
 frontone
 fronzolo
 frullatore
@@ -4124,6 +4184,7 @@ frutto
 fruttodeldrago
 fruttodellalberodelpane
 fruttodellapassione
+fuciacca
 fucile
 fucileadacciarino
 fucileadariacompressa
@@ -4158,6 +4219,7 @@ fusagginecomune
 fusariacomune
 fuscello
 fusciacca
+fuseaux
 fusibile
 fuso
 fusoliera
@@ -4198,10 +4260,13 @@ gallinellacomune
 galloccia
 gallone
 galoche
+galosce
+galoscia
 galvanometro
 gamba
 gambadilegno
 gambale
+gambali
 gambo
 gamella
 gametofito
@@ -4284,6 +4349,7 @@ germe
 germogli
 germoglio
 gessaia
+gessato
 gessetto
 gesso
 gettata
@@ -4295,6 +4361,7 @@ geyser
 gheriglio
 gherlino
 ghetta
+ghette
 ghiaccia
 ghiacciaia
 ghiacciaio
@@ -4320,6 +4387,8 @@ giaccaavento
 giaccadacamera
 giaccasportiva
 giacchetta
+giacchetto
+giacchino
 giaccone
 giacenza
 giaciglio
@@ -4363,12 +4432,14 @@ ginkgobiloba
 ginnatrice
 ginocchiera
 ginocchierasportiva
+ginocchiere
 ginocchio
 ginseng
 giocattolo
 gioco
 giogaia
 giogo
+gioielli
 gioiellidellacorona
 gioiello
 giornale
@@ -4405,7 +4476,9 @@ girovita
 gittaionecomune
 giuba
 giubba
+giubbetto
 giubbino
+giubbone
 giubbotto
 giubbottodisalvataggio
 giuggiola
@@ -4464,9 +4537,11 @@ gokart
 gola
 goletta
 golf
+golfino
 golgota
 golosita
 gomena
+gomitiera
 gomito
 gomitolo
 gomma
@@ -4482,6 +4557,8 @@ gong
 goniometro
 gonna
 gonnapantalone
+gonnella
+gonnellino
 gora
 gorgia
 gorgiera
@@ -4557,6 +4634,7 @@ grecchia
 grecile
 grembiale
 grembiule
+grembiulino
 grembo
 greppia
 greppo
@@ -4599,6 +4677,7 @@ gualdrappa
 guancia
 guanciale
 guancialetto
+guanti
 guantiera
 guanto
 guantone
@@ -4618,6 +4697,7 @@ guarnizione
 guastada
 guava
 guazzo
+guepiere
 guglia
 guida
 guidadeltelefono
@@ -4864,6 +4944,7 @@ intestinodigiuno
 intestinoretto
 intestinotenue
 intima
+intimo
 intingolo
 intonacatura
 intonaco
@@ -4979,6 +5060,7 @@ laburnumanagyroides
 lacca
 laccapercapelli
 laccatura
+lacci
 laccio
 laccioemostatico
 lacciolo
@@ -5132,6 +5214,8 @@ legaccio
 legame
 legamento
 legatura
+legging
+leggings
 leggio
 legna
 legnaia
@@ -5153,6 +5237,7 @@ lentecristallina
 lentedifresnel
 lentedingrandimento
 lenti
+lentiacontatto
 lenticchia
 lenticchiacomune
 lenticchiadacquacomune
@@ -5295,6 +5380,7 @@ locomotivaavapore
 locomotivadamanovra
 locomotore
 locomotrice
+loden
 log
 loggia
 loggiato
@@ -5314,6 +5400,7 @@ lomento
 lonchitemaggiore
 longplay
 longplaying
+longuette
 loniceracaprifolium
 lonicerajaponica
 loniceraxylosteum
@@ -5327,6 +5414,7 @@ lotuscorniculatus
 lozione
 lp
 lucchetto
+luccichini
 luce
 lucediposizione
 luceelettrica
@@ -5357,6 +5445,7 @@ lupaia
 lupanare
 lupara
 luparia
+lupetto
 lupinella
 lupinellacomune
 lupini
@@ -5366,6 +5455,7 @@ lupinusalbus
 luppolo
 luppolocomune
 lurex
+lustrini
 lustrino
 lychniscoronaria
 lychnisfloscuculi
@@ -5433,6 +5523,7 @@ maglieria
 maglietta
 maglina
 maglio
+maglioncino
 maglione
 maglioneconilcolloalto
 magnete
@@ -5516,6 +5607,7 @@ mano
 manodifondo
 manometro
 manopola
+manopole
 manovella
 manovelladavviamento
 mansarda
@@ -5645,6 +5737,7 @@ meato
 meccanismo
 medaglia
 medagliedelpapa
+medaglietta
 medaglione
 mediastino
 medica
@@ -5828,6 +5921,7 @@ minicomputer
 minidisco
 minielaboratore
 miniera
+minigonna
 ministero
 minivan
 minugia
@@ -5847,6 +5941,7 @@ mirto
 miscela
 miscelatore
 miscuglio
+mise
 miseria
 missile
 missileteleguidato
@@ -5870,6 +5965,7 @@ mobiletto
 mobilia
 mobilio
 moca
+mocassini
 mocassino
 moccichino
 moccolo
@@ -5894,6 +5990,8 @@ mollaprincipale
 molleggio
 molletta
 mollettiera
+mollettina
+mollettone
 mollica
 molo
 molotov
@@ -5916,6 +6014,7 @@ monocromo
 monolito
 monopattino
 monoplano
+monospalla
 monotype
 monovolume
 montacarichi
@@ -5930,6 +6029,8 @@ montavivande
 monte
 montedeipegni
 montedipieta
+montgomery
+montone
 montuosita
 monumento
 monumentocommemorativo
@@ -6006,6 +6107,7 @@ mozzarella
 muccosa
 mucosa
 muffola
+muffole
 mughetto
 mulinello
 mulino
@@ -6045,6 +6147,7 @@ mussolina
 mussolino
 mussolo
 mustacchi
+muta
 mutanda
 mutande
 mutandine
@@ -6060,6 +6163,7 @@ nanchino
 napello
 nappa
 nappadicardinale
+nappina
 narciso
 narcisogiunchiglia
 narcisotrombone
@@ -6074,6 +6178,8 @@ nasale
 nashi
 naso
 nasoaquilino
+nasorosso
+nastrino
 nastro
 nastrodelcappello
 nastroisolante
@@ -6109,6 +6215,7 @@ naviglio
 navone
 nebulizzatore
 necessaire
+neckwarmer
 nefrolito
 negativa
 negativo
@@ -6155,6 +6262,7 @@ nightclub
 ninfea
 ninfeacomune
 ninnolo
+niqab
 nocca
 nocciola
 nocciolina
@@ -6207,6 +6315,7 @@ oblo
 oboe
 ocarina
 occhiaia
+occhiale
 occhialetto
 occhiali
 occhialidasole
@@ -6214,6 +6323,7 @@ occhialineri
 occhialini
 occhialino
 occhialiscuri
+occhialoni
 occhidigiudeo
 occhiello
 occhiera
@@ -6355,6 +6465,7 @@ ornithogalumpyrenaicum
 ornithogalumumbellatum
 oro
 orologeria
+orologino
 orologio
 orologioacucu
 orologioapendolo
@@ -6370,6 +6481,7 @@ orsaminore
 ortaggi
 ortaggio
 ortensia
+ortesi
 ortica
 orticacomune
 orticamorta
@@ -6420,6 +6532,7 @@ ovaia
 ovaio
 ovario
 ovatta
+overall
 overdrive
 ovidotto
 ovidutto
@@ -6471,6 +6584,7 @@ palameccanica
 palamite
 palamito
 palanchino
+palandrana
 palangaro
 palasport
 palatomolle
@@ -6535,6 +6649,7 @@ palodelrogo
 palodeltelegrafo
 palpebra
 palto
+pamela
 pamporcino
 panacecomune
 panache
@@ -6586,10 +6701,13 @@ pannilino
 panno
 pannocchia
 pannolino
+pannolone
 panoramica
 panporcino
 panse
+pantacollant
 pantaloncini
+pantaloncino
 pantalone
 pantaloni
 pantaloniazampadelefante
@@ -6626,6 +6744,7 @@ parabrezza
 paracadute
 paracarro
 paracenere
+paracolpi
 paracqua
 paradenti
 paradisealiliastrum
@@ -6637,6 +6756,7 @@ paramenti
 paramento
 paramezzale
 paranco
+parannanza
 paranza
 paraocchi
 paraorecchie
@@ -6646,6 +6766,7 @@ parapioggia
 parasimpatico
 parasole
 parastinchi
+parastinco
 parati
 paratia
 paratiroide
@@ -6655,10 +6776,13 @@ paravento
 parcheggio
 parco
 parenchima
+pareo
 parete
 paretecellulare
 parietaria
+parigine
 parisquadrifolia
+parka
 parlato
 parlatorio
 parmigiano
@@ -6774,6 +6898,7 @@ pelargonio
 pelle
 pelliccia
 pellicciadivisone
+pellicciotto
 pellicola
 pelo
 peluche
@@ -6783,6 +6908,7 @@ pelvirenale
 pemmican
 pendaglio
 pendente
+pendenti
 pendenza
 pendice
 pendio
@@ -6825,6 +6951,7 @@ peperoncino
 peperone
 peperoneverde
 pepiera
+peplo
 pepolino
 pera
 percalle
@@ -6852,6 +6979,7 @@ peristilio
 peritoneo
 perizoma
 perla
+perle
 perlina
 perlinatura
 permanente
@@ -6999,6 +7127,7 @@ piedestallo
 piedigallo
 piedistallo
 piega
+piercing
 pietanza
 pietra
 pietraangolare
@@ -7009,6 +7138,8 @@ pievania
 piezometro
 piffero
 pigiama
+pigiamino
+pigiamone
 pigiatrice
 pigna
 pignone
@@ -7116,6 +7247,7 @@ piumino
 piuminodellacipria
 piumone
 piva
+piviale
 pizza
 pizzeria
 pizzicagnolo
@@ -7160,6 +7292,7 @@ pneumaticorigenerato
 poanemoralis
 poapratensis
 pochette
+pochettes
 podio
 podofillo
 podometro
@@ -7172,6 +7305,7 @@ poggiolo
 poinsettia
 poinsezia
 pois
+polacchine
 polaccone
 polarimetro
 poliantea
@@ -7193,6 +7327,9 @@ polpaccio
 polpetta
 polpettina
 polpettone
+polsiera
+polsiere
+polsini
 polsino
 polso
 poltrona
@@ -7514,6 +7651,7 @@ pupazzodineve
 pupilla
 pure
 purea
+pushup
 pustola
 putrella
 puzzle
@@ -7694,6 +7832,7 @@ ravanello
 ravanellocomune
 ravanelloselvatico
 ravioli
+rayban
 rayon
 razione
 razzo
@@ -7715,6 +7854,7 @@ reclusorio
 recto
 redine
 redingote
+reebok
 refe
 refettorio
 refezione
@@ -8121,6 +8261,7 @@ salma
 salmerie
 salmi
 salone
+salopette
 salotto
 salpinge
 salsa
@@ -8161,6 +8302,7 @@ sambucusnigra
 sambucusracemosa
 samovar
 sanatorio
+sandaletti
 sandali
 sandalo
 sandolo
@@ -8251,8 +8393,11 @@ scalamobile
 scalandrone
 scaldaacqua
 scaldabagno
+scaldacollo
 scaldacqua
 scaldaletto
+scaldamuscoli
+scaldapiedi
 scaldino
 scaleno
 scaleo
@@ -8290,7 +8435,14 @@ scariola
 scarola
 scarpa
 scarpata
+scarpe
+scarpetta
+scarpette
 scarpiera
+scarpini
+scarpino
+scarponcini
+scarponcino
 scarpone
 scarponedasci
 scarponi
@@ -8336,6 +8488,7 @@ schizzatoio
 schnoerchel
 schnorchel
 sci
+sciabo
 sciabola
 scialle
 scialuppadisalvataggio
@@ -8343,6 +8496,7 @@ sciampagna
 sciantun
 sciantung
 sciarpa
+sciarpetta
 sciffoniera
 scimitarra
 sciovia
@@ -8500,6 +8654,7 @@ sepolcro
 sequenza
 sequoia
 sequoiagigante
+serafino
 serbatoio
 serbatoioatorre
 serbatoiodacqua
@@ -8558,6 +8713,8 @@ sgrinfia
 shaker
 shampoo
 sherry
+short
+shorts
 showroom
 shrapnel
 shunt
@@ -8646,12 +8803,16 @@ slotmachine
 smagliatura
 smalto
 smaltoperunghie
+smanicato
 smaniglia
 smartphone
+smartwatch
 smerigliatrice
 smilaxaspera
 smoking
 smorzatore
+sneaker
+sneakers
 snowboard
 soave
 soda
@@ -8714,6 +8875,7 @@ sopraporta
 soprappassaggio
 soprappasso
 soprapporta
+soprascarpe
 soprassoglio
 soprastruttura
 sopravveste
@@ -8750,6 +8912,7 @@ sottocoda
 sottocoppa
 sottofondo
 sottogonna
+sottomaglia
 sottomarino
 sottopancia
 sottopassaggio
@@ -8761,6 +8924,7 @@ sottoveste
 souffle
 sovraccarico
 sovraccoperta
+sovrapantaloni
 sovrapassaggio
 sovrappassaggio
 sovrappasso
@@ -8781,6 +8945,7 @@ spalletta
 spalliera
 spallina
 spallinaimbottita
+spalline
 spam
 spammare
 spamming
@@ -8812,6 +8977,7 @@ speco
 spedizione
 spelonca
 spelta
+spencer
 spergulaarvensis
 spergulariacomune
 spergulariarubra
@@ -8841,6 +9007,7 @@ spilla
 spilladabalia
 spilladisicurezza
 spillatrice
+spilletta
 spillo
 spillone
 spina
@@ -9006,6 +9173,8 @@ stipa
 stipo
 stiva
 stivale
+stivaletti
+stivaletto
 stivali
 stoa
 stoccafisso
@@ -9061,6 +9230,7 @@ striglia
 strigoli
 strigolo
 stringa
+stringhe
 strippata
 striscia
 striscio
@@ -9074,6 +9244,7 @@ strofinacciodeipiatti
 stroma
 strombatura
 strozza
+strozzacollo
 strudel
 strumentazione
 strumentini
@@ -9143,6 +9314,7 @@ sveglia
 sventrata
 sverzino
 svolazzo
+sweater
 switch
 symphytumofficinale
 syringavulgaris
@@ -9159,6 +9331,7 @@ tablet
 taboga
 tabouret
 tac
+tacchi
 tacco
 taccola
 taccole
@@ -9209,6 +9382,7 @@ tanacetumparthenium
 tanacetumvulgare
 tanadiconiglio
 tandem
+tanga
 tangenziale
 tangerino
 tanica
@@ -9542,6 +9716,7 @@ tracciante
 tracciato
 trachea
 tracolla
+tracollina
 traforo
 traghetto
 tragopogondubius
@@ -9603,6 +9778,7 @@ treccia
 treccina
 treggia
 tremolo
+trench
 trenino
 treno
 trenomerci
@@ -9735,6 +9911,7 @@ tuta
 tutaintera
 tutaspaziale
 tutina
+tutore
 tutu
 tv
 tweed
@@ -9746,6 +9923,7 @@ ufficio
 uffizio
 ufo
 ugello
+ugg
 ugola
 ukulele
 ulexeuropaeus
@@ -9765,6 +9943,7 @@ uncino
 unghia
 unghiadelpiede
 unghiadelpollice
+unghiefinte
 unghiolo
 unghione
 unguento
@@ -9793,6 +9972,7 @@ usbergo
 uscio
 uscita
 uscitadisicurezza
+ushanka
 utensile
 utensiledacucina
 utensiledataglio
@@ -9990,6 +10170,7 @@ vespaio
 vespasiano
 vessillo
 vestaglia
+vestaglietta
 veste
 vestedacamera
 vestiario
@@ -9997,8 +10178,10 @@ vestibolo
 vestigia
 vestigio
 vestimento
+vestina
 vestire
 vestiti
+vestitino
 vestito
 vestitoallamarinara
 vestitodaballo
@@ -10114,6 +10297,7 @@ viscosa
 viscosimetro
 visiera
 viso
+visone
 visore
 visualizzatore
 vitalba
@@ -10223,6 +10407,7 @@ zeamays
 zembro
 zenzero
 zeppa
+zeppe
 zeppelin
 zeppola
 zeppole
@@ -10232,6 +10417,7 @@ zigolocomune
 zigoma
 zigomo
 zigzag
+zimarra
 zinco
 zinia
 zinna

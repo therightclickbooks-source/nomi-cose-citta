@@ -15,7 +15,7 @@
 <link rel="icon" href="img/icona-192.png">
 <link rel="apple-touch-icon" href="img/icona-192.png">
 <link rel="preload" href="fonts/corsivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/stile.css?v=3">
+<link rel="stylesheet" href="css/stile.css?v=4">
 </head>
 <body>
 
@@ -61,7 +61,7 @@
 
 <section id="buca" class="schermo">
   <header><span id="b-chi"></span><h2 id="b-titolo" aria-live="polite"></h2><button class="tondo audio"></button><button class="tondo esci" aria-label="Esci dalla partita"></button></header>
-  <div id="scena"><div id="foglio"></div><div id="matita"></div></div>
+  <div id="scena"><div id="attrezzi" aria-hidden="true"></div><div id="foglio"></div><div id="matita"></div></div>
   <div class="sotto"><div id="b-lettera" hidden><b></b><span></span></div><div id="b-uscite"></div></div>
 </section>
 
@@ -72,22 +72,28 @@
 </section>
 
 <section id="scopri" class="schermo">
-  <header><h2 id="r-cat"></h2><span id="r-dove"></span><button class="tondo audio"></button><button class="tondo esci" aria-label="Esci dalla partita"></button></header>
-  <ol id="r-lista"></ol>
+  <header><div class="targa"><span id="r-fig"></span><h2 id="r-cat"></h2><b id="r-let"></b></div><button class="tondo audio"></button><button class="tondo esci" aria-label="Esci dalla partita"></button></header>
+  <div id="r-giro" aria-hidden="true"></div>
+  <ol id="r-lista" class="parole"></ol>
   <div class="fondo"><p id="r-nota" class="piccolo"></p><div id="r-barra"><i></i></div><button id="r-avanti" class="bt b">Avanti</button></div>
+</section>
+
+<section id="rivedi" class="schermo">
+  <header><button id="v-chiudi" class="tondo" aria-label="Torna alla pagella"></button><h2 id="v-titolo"></h2></header>
+  <div class="corpo" id="v-corpo"></div>
 </section>
 
 <section id="punti" class="schermo">
   <header><h2 id="p-titolo"></h2><button class="tondo audio"></button><button class="tondo esci" aria-label="Esci dalla partita"></button></header>
-  <div class="corpo"><div id="p-vince"></div><div class="pagella"><h3>Pagella</h3><span class="lode" hidden>10 e lode</span><table><thead id="p-testa"></thead><tbody id="p-righe"></tbody></table></div><p id="p-nota" class="piccolo"></p></div>
+  <div id="p-festa" aria-hidden="true"></div><div class="corpo"><div id="p-vince"></div><div class="pagella"><h3>Pagella</h3><span class="lode" hidden>10 e lode</span><table><thead id="p-testa"></thead><tbody id="p-righe"></tbody></table></div><button id="p-rivedi" class="bt b" type="button">Rivedi le parole e correggi i punti</button><p id="p-nota" class="piccolo"></p></div>
   <div class="fondo"><div id="p-barra"><i></i></div><button id="p-avanti" class="bt r"></button><button id="p-esci" class="bt b" hidden>Esci dalla stanza</button></div>
 </section>
 
 <dialog id="chiudi"><h2>Vuoi uscire?</h2><p id="x-testo"></p><button id="x-no" class="bt r">Resto</button><button id="x-si" class="bt b">Esco</button></dialog>
 <div id="avviso" role="status"></div>
 <!-- numero di versione: va aumentato a ogni modifica, così i telefoni non mescolano file vecchi e nuovi -->
-<script type="importmap">{"imports":{"./js/disegni.js":"./js/disegni.js?v=3","./js/foglio.js":"./js/foglio.js?v=3","./js/parole.js":"./js/parole.js?v=3","./js/partita.js":"./js/partita.js?v=3","./js/rete.js":"./js/rete.js?v=3","./js/suoni.js":"./js/suoni.js?v=3"}}</script>
+<script type="importmap">{"imports":{"./js/disegni.js":"./js/disegni.js?v=4","./js/foglio.js":"./js/foglio.js?v=4","./js/parole.js":"./js/parole.js?v=4","./js/partita.js":"./js/partita.js?v=4","./js/rete.js":"./js/rete.js?v=4","./js/suoni.js":"./js/suoni.js?v=4"}}</script>
 <script src="vendor/qrcode.js"></script>
-<script type="module" src="js/app.js?v=3"></script>
+<script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

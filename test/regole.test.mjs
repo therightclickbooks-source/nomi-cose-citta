@@ -11,13 +11,14 @@ const VALGONO = {
   citta: "Napoli Pompei L'Aquila Aquila Torre_del_Greco New_York Londra Udine Zurigo Otranto Boscoreale Dubai Eboli Iseo Cairo",
   animali: "Mucca Mucche Gatta Zebra Leonessa Elefanti Pesce_spada Usignolo Istrice Ragni Dinosauro Iena Unicorno Nasello Pitbull",
   cose: "Matita Matite Matita_rossa Tavolo Zaino Ombrello Quaderno Iphone Imbuto Unghia Elica Dado Forbici Astuccio Righello",
+  indumenti: "Maglietta Scarpe Scarpe_da_ginnastica Occhiali Orologio Zaino Collana Bracciale Cintura Pantaloncini Felpa Mutande Calzini Stivali Borsa Tuta Ciabatte Infradito Divisa Dolcevita Impermeabile Leggings Reggiseno Zoccoli Ombrello Lenti_a_contatto Accappatoio Fermaglio",
   mestieri: "Maestra Cuoca Dottoressa Pompiere Muratore Zoologo Usciere Notaio Elettricista Idraulico Tiktoker Falegname Nutrizionista",
   colori: "Rosso Rossa Verde_acqua Azzurra Lilla Marrone Fucsia Turchese Indaco Oro Nero Panna",
   frutta: "Mela Zucchine Pomodori Ciliege Arance Funghi Uva Kiwi Noci Insalata Friarielli Rape Datteri",
 };
 const NO = {
   nomi: 'Tavolo Mucca Mircola Brunolfo Palla', cognomi: 'Mucciolazzi Pentolazzi Forchettoni Sediazzi Mortadelli', citta: 'Paperopoli Milno Topolinia Francia',
-  animali: 'Tavolo Mucciolo Sgrunfio Testa', cose: 'Mucca Sgrunfolo Correre Felicità Macchna', mestieri: 'Mucca Mamma Nonno Sgrunfatore', colori: 'Tavolo Zebra Mucca', frutta: 'Pizza Mucca Tavolo',
+  animali: 'Tavolo Mucciolo Sgrunfio Testa', indumenti: 'Tavolo Mucca Pizza Sgrunfio Magliett', cose: 'Mucca Sgrunfolo Correre Felicità Macchna', mestieri: 'Mucca Mamma Nonno Sgrunfatore', colori: 'Tavolo Zebra Mucca', frutta: 'Pizza Mucca Tavolo',
 };
 test('il controllo accetta parole vere in ogni categoria', () => { for (const [c, s] of Object.entries(VALGONO)) for (const w of s.split(' ').map(x => x.replaceAll('_', ' '))) assert.equal(v(c, w).esito, 'vale', `${c}: ${w}`); });
 test('e respinge quelle inventate o di un\'altra categoria, spiegando perché', () => {
@@ -30,13 +31,13 @@ test('casella vuota, lettera sbagliata, parolacce', () => {
 });
 test('parole uguali: plurali, femminili, sfumature', () => {
   const u = (c, a, b) => v(c, a).k === v(c, b).k;
-  for (const [c, a, b] of [['frutta', 'Mela', 'Mele'], ['mestieri', 'Cuoca', 'Cuoco'], ['mestieri', 'Attrice', 'Attore'], ['mestieri', 'Dottoressa', 'Dottore'], ['mestieri', 'Ingegnere', 'Ingegnera'], ['colori', 'Verde acqua', 'Verde'], ['colori', 'Arancio', 'Arancione'], ['cose', 'Matita rossa', 'Matite'], ['animali', 'Gatta', 'Gatti']]) assert.ok(u(c, a, b), a + '=' + b);
+  for (const [c, a, b] of [['frutta', 'Mela', 'Mele'], ['mestieri', 'Cuoca', 'Cuoco'], ['mestieri', 'Attrice', 'Attore'], ['mestieri', 'Dottoressa', 'Dottore'], ['mestieri', 'Ingegnere', 'Ingegnera'], ['colori', 'Verde acqua', 'Verde'], ['colori', 'Arancio', 'Arancione'], ['cose', 'Matita rossa', 'Matite'], ['animali', 'Gatta', 'Gatti'], ['indumenti', 'Scarpa', 'Scarpe da ginnastica'], ['indumenti', 'Occhiali da sole', 'Occhiali']]) assert.ok(u(c, a, b), a + '=' + b);
   for (const [c, a, b] of [['nomi', 'Mario', 'Maria'], ['cose', 'Porta', 'Porto'], ['cose', 'Palla', 'Palo'], ['animali', 'Pesce spada', 'Pesce palla'], ['cognomi', 'Russo', 'Russi']]) assert.ok(!u(c, a, b), a + '≠' + b);
   assert.deepEqual(punti([{ p: 'a', esito: 'vale', k: 'mela' }, { p: 'b', esito: 'vale', k: 'mela' }, { p: 'c', esito: 'vale', k: 'mora' }, { p: 'd', esito: 'no', k: 'mela' }]), { a: 5, b: 5, c: 10, d: 0 });
   assert.ok(quasi('milno', 'milano') && quasi('gtato', 'gatto') && !quasi('gatto', 'gatto') && !quasi('cane', 'capra'));
 });
 test('ogni casella accesa ha almeno due parole facili, scritte a mano, per ogni lettera del foglio', async () => {
-  const mano = {}; for (const c of ['nomi', 'animali', 'cose', 'mestieri', 'colori', 'frutta']) mano[c] = (await fs.readFile(new URL(`../strumenti/a-mano/${c}.txt`, import.meta.url), 'utf8')).split(/[,\n]/).map(x => x.trim()).filter(Boolean);
+  const mano = {}; for (const c of ['nomi', 'animali', 'cose', 'indumenti', 'mestieri', 'colori', 'frutta']) mano[c] = (await fs.readFile(new URL(`../strumenti/a-mano/${c}.txt`, import.meta.url), 'utf8')).split(/[,\n]/).map(x => x.trim()).filter(Boolean);
   for (const l of LETTERE) for (const c of attive(Object.keys(mano), l)) { const n = mano[c].filter(w => iniz(w) === l && v(c, w).esito === 'vale').length; assert.ok(n >= 2, `${c} con la ${l}: ${n}`); }
   for (const c of Object.keys(mano)) for (const w of mano[c]) assert.equal(v(c, w).esito, 'vale', `${c}: ${w}`);
 });
@@ -65,11 +66,25 @@ test('partita: stop, conto di 20 secondi, verdetti, salvataggio e punti', () => 
   t.corri(19000); assert.equal(t.R.fase, 'conto', 'a 19 secondi si scrive ancora'); scrivi(t, 'b', { nomi: 'Marco', animali: 'Merlo' }); scrivi(t, 'c', { nomi: 'Maria', animali: 'Mucche' }); t.corri(1500); assert.equal(t.R.fase, 'scopri');
   assert.deepEqual(punti(M.voci(t.R, 'nomi')), { a: 5, b: 5, c: 10 }); assert.deepEqual(punti(M.voci(t.R, 'animali')), { a: 5, b: 10, c: 5 });
   while (M.caselle(t.R)[t.R.j] !== 'cose') t.salta();
-  t.fai('a', { vo: ['cose/a'] }); t.corri(500); assert.equal(punti(M.voci(t.R, 'cose')).a, 0, 'non ci si salva da soli');
-  t.fai('b', { vo: ['cose/a'] }); t.corri(500); assert.equal(punti(M.voci(t.R, 'cose')).a, 10, 'metà degli altri basta');
+  t.fai('a', { vo: ['cose/a/v'] }); t.corri(500); assert.equal(punti(M.voci(t.R, 'cose')).a, 0, 'non ci si salva da soli');
+  t.fai('b', { vo: ['cose/a/v'] }); t.corri(500); assert.equal(punti(M.voci(t.R, 'cose')).a, 10, 'metà degli altri basta');
   t.fino('punti'); assert.deepEqual([M.totale(t.R, 'a'), M.totale(t.R, 'b'), M.totale(t.R, 'c')], [30, 15, 15]);
   t.fino('buca'); assert.equal(t.R.m, 1); assert.equal(t.R.buchi.length, 1); assert.equal(t.R.tu, 1);
 });
+test('il gruppo cambia qualsiasi punteggio: respinte, accettate, uguali; ritirare il voto rimette tutto com\'era', () => {
+  const t = tavolo(['a', 'b', 'c', 'd'], { n: 3 }), p = k => punti(M.voci(t.R, k)); lettera(t, 'M');
+  scrivi(t, 'a', { nomi: 'Marco', animali: 'Merlo', cose: 'Mxz', frutta: 'Tavolo' }, 1); scrivi(t, 'b', { nomi: 'Marco', animali: 'Mucca', cose: 'Mxz' }, 1); scrivi(t, 'c', { nomi: 'Mia' }, 1); scrivi(t, 'd', {}, 1); t.corri(500);
+  const vota = (chi, ...vo) => { t.fai(chi, { vo }); t.corri(250); }; assert.equal(t.R.fase, 'scopri'); assert.deepEqual(p('nomi'), { a: 5, b: 5, c: 10, d: 0 });
+  vota('b', 'nomi/a/10'); assert.equal(p('nomi').a, 5, 'uno su tre non basta'); vota('c', 'nomi/a/10'); assert.deepEqual(p('nomi'), { a: 10, b: 10, c: 10, d: 0 }, 'se è diversa non è più uguale per nessuno');
+  vota('a', 'nomi/c/0', 'nomi/a/10'); vota('d', 'nomi/c/0'); assert.equal(p('nomi').c, 0, 'accettata dal gioco, tolta dal gruppo'); vota('d'); assert.equal(p('nomi').c, 10, 'voto ritirato');
+  vota('d', 'nomi/d/10', 'frutta/a/10', 'cose/a/v', 'cose/b/v'); vota('c', 'nomi/d/10', 'frutta/a/10', 'cose/a/v', 'cose/b/v'); assert.equal(p('nomi').d, 0, 'una casella vuota resta zero'); assert.equal(p('frutta').a, 10, 'anche con la lettera sbagliata decide il gruppo'); assert.deepEqual([p('cose').a, p('cose').b], [5, 5], 'salvate tutte e due, ma uguali');
+  while (t.R.fase === 'scopri') t.salta(); assert.equal(t.R.fase, 'punti'); const prima = M.totale(t.R, 'b'); vota('a', 'animali/b/5'); vota('c', 'animali/b/5'); vota('d', 'animali/b/5'); assert.equal(M.totale(t.R, 'b'), prima - 5 - 5, 'corretto anche dalla pagella: 5 invece di 10, e senza i voti di prima le altre tornano com\'erano');
+  for (const x of 'abcd') assert.equal(M.totale(t.R, x), M.caselle(t.R).reduce((s, k) => s + p(k)[x], 0));
+});
+test('mentre qualcuno corregge il tempo si ferma, ma non per sempre', () => {
+  const t = tavolo(['a', 'b'], { n: 3 }); lettera(t, 'M'); for (const x of 'ab') scrivi(t, x, { nomi: 'Marco' }, 1); t.corri(500); assert.equal(t.R.j, 0); t.fai('b', { pa: 1 }); t.corri(60000); assert.equal(t.R.j, 0); t.fai('b', { pa: 0 }); t.corri(1000); assert.equal(t.R.j, 1); t.fai('b', { pa: 1 }); t.corri(95000); assert.ok(t.R.j > 1);
+});
+test('da soli ci si corregge da sé', () => { const t = tavolo(['a'], { n: 3 }); lettera(t, 'M'); scrivi(t, 'a', { nomi: 'Mxz' }, 1); t.corri(500); t.fai('a', { vo: ['nomi/a/v'] }); t.corri(250); assert.equal(punti(M.voci(t.R, 'nomi')).a, 10); });
 test('nessuno finisce: dopo 3 minuti parte il conto; nessuno buca: la matita cade da sola', () => {
   const t = tavolo(['a', 'b'], { n: 3 }); t.fino('mostra'); assert.ok(t.ora > 45000); t.fino('scrivi'); const da = t.ora; t.fino('conto'); assert.ok(t.ora - da >= 180000 && t.ora - da < 181000); assert.equal(t.R.stop, null);
   t.fino('fine', 2e6); assert.equal(t.R.buchi.length, 3); assert.equal(new Set(t.R.buchi.map(b => b[2])).size, 3);
@@ -107,4 +122,4 @@ test('chi arriva mentre si buca o si scrive gioca subito, durante il conto aspet
 test('cambio di capo: vince la regia più recente e il tempo resta giusto', () => {
   const t = tavolo(['a', 'b']), n = M.subentra(t.R, 'b', 7000); assert.equal(n.t, t.R.t + 7000); assert.equal(M.migliore(t.R, n), n); assert.equal(M.migliore(n, { ...t.R, rv: 999 }), n);
 });
-test('lettere senza colori o frutta facili: casella spenta', () => { for (const l of 'DEUZ') assert.ok(!attive(M.opzioni().cat, l).includes('colori')); assert.ok(!attive(M.opzioni().cat, 'E').includes('frutta')); assert.equal(attive(M.opzioni().cat, 'M').length, 8); });
+test('lettere senza colori o frutta facili: casella spenta', () => { for (const l of 'DEUZ') assert.ok(!attive(M.opzioni().cat, l).includes('colori')); assert.ok(!attive(M.opzioni().cat, 'E').includes('frutta')); assert.equal(attive(M.opzioni().cat, 'M').length, 9); for (const l of 'ENU') assert.ok(!attive(M.opzioni().cat, l).includes('indumenti')); });

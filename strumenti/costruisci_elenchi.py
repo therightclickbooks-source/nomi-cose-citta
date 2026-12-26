@@ -60,6 +60,7 @@ S = {
     'pianta': sotto(sin('plant', 'organism')), 'cibo': sotto(sin('food', 'substance')) | sotto(sin('food', 'solid')),
     'terra': sotto(sin('geological_formation', 'object')), 'corpo': sotto(sin('body_part', 'part')),
     'frutto': sotto(sin('edible_fruit', 'produce')), 'verdura': sotto(sin('vegetable', 'produce')),
+    'indossabile': sotto(sin('clothing', 'covering'), sin('footwear', 'covering'), sin('jewelry', 'adornment'), sin('spectacles', 'optical_instrument'), sin('watch', 'timepiece'), sin('adornment', 'decoration'), sin('body_armor', 'armor')),
     'lavoro': sotto(sin('worker', 'person'), sin('professional', 'adult'), sin('entertainer', 'person'), sin('creator', 'person'), sin('scientist', 'person'), sin('athlete', 'contestant')),
 }
 print({k: len(v) for k, v in S.items()})
@@ -95,12 +96,15 @@ base = chiavi(mano('colori.txt'))  # da Wikidata solo le sfumature di un colore 
 E['colori'] = base | {k for w in wd('wd_colori.csv') if ' ' in w and chiave(w.split(' ')[0]) in base and 'TPRL' not in w for k in [chiave(w)]}
 # ── frutta e verdura ──
 E['frutta'] = chiavi(mano('frutta.txt') + parole(S['frutto'], S['verdura']), 3)
+# ── indumenti e accessori: tutto quello che si può indossare ──
+non_si_indossa = 'accessorio accessori acconciatura addobbo addobbi attacco balza banda bardatura bordino bucato busta cambio chicco clip cocuzzolo cordellina cordoncino cordone corredo cupola diamante ensemble falbala falpala filetto filo frangiatura frappa gala gallone gemma gingillo gioia guarnitura guarnizione innesto insieme lista mosca neo ninnolo oreficeria pianeta pietrapreziosa pipistrello pitturediguerra piuma presa presadicorrente riduttore riga robadastirare rosetta slotdiespansione telacerata tesseradeldomino treccina vestire vezzo volant corredodasposa spighetta posticcio domino'.split()
+E['indumenti'] = (chiavi(parole(S['indossabile']), 2) - set(non_si_indossa)) | chiavi(mano('indumenti.txt'))
 # ── cose: tutto quello che si può toccare, tranne animali e persone ──
 cose = chiavi(parole(S['manufatto'], S['naturale'], S['cibo'], S['terra'], S['pianta'], S['corpo']), 2)
 vivi = chiavi(parole(S['animale'], S['persona']) + mano('animali.txt') + mano('mestieri.txt'))
 sole_cose = chiavi(mano('cose.txt'))
-E['cose'] = sole_cose | {k for k in cose if k not in vivi or k in sole_cose} | chiavi(mano('frutta.txt'))
-E['cose'] -= volgari - sole_cose
+E['cose'] = sole_cose | {k for k in cose if k not in vivi or k in sole_cose} | chiavi(mano('frutta.txt') + mano('indumenti.txt'))
+E['cose'] -= volgari - sole_cose - chiavi(mano('indumenti.txt'))
 
 scarta = {'animali': 'animale bestia essere maschio femmina coppia corpo uomo donna bambino vittima preda specie re regina papa'.split(),
           'mestieri': {k for k in E['mestieri'] if re.search('(mento|zione|aggio)$', k)} | set('dio santo manichino bagnante padre madre amico ladro mostro'.split())}

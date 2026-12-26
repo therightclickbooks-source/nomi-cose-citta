@@ -8,7 +8,7 @@ Il gioco di sempre, da 2 a 10 giocatori, ognuno dal proprio telefono anche a dis
 
 1. Uno crea la partita e manda il link su WhatsApp. Ognuno sceglie nome, colore e simbolo.
 2. A turno si buca con la matita il foglio girato: la lettera colpita è quella del giro. I buchi restano: nessuna lettera torna prima che siano uscite tutte e 19, nemmeno nelle partite dopo. Poi si riparte con un foglio nuovo.
-3. Si riempiono le caselle: nomi, cognomi, città, animali, cose, mestieri, colori, frutta e verdura.
+3. Si riempiono le caselle: nomi, cognomi, città, animali, cose, indumenti e accessori (tutto ciò che si indossa), mestieri, colori, frutta e verdura.
 4. Chi finisce preme STOP e gli altri hanno 20 secondi. Se nessuno finisce, il conto parte dopo 3 minuti.
 5. Le parole si scoprono una persona alla volta, una categoria alla volta.
 
@@ -20,7 +20,7 @@ Il gioco di sempre, da 2 a 10 giocatori, ognuno dal proprio telefono anche a dis
 
 Singolare e plurale, maschile e femminile dello stesso animale o mestiere contano come la stessa parola.
 
-Il foglio ha 19 lettere: mancano H, Q e quelle straniere. Con D, E, U, Z non si gioca «Colori», con E e G non si gioca «Frutta e verdura»: le parole facili sono troppo poche.
+Il foglio ha 19 lettere: mancano H, Q e quelle straniere. Con D, E, U, Z non si gioca «Colori», con E e G non si gioca «Frutta e verdura», con E, N, U non si gioca «Indumenti e accessori»: le parole facili sono troppo poche.
 
 Chi crea la partita può cambiare il numero di lettere (3, 5, 10), i secondi dopo lo STOP (10, 20, 30) e spegnere delle categorie per i più piccoli.
 
@@ -30,9 +30,9 @@ Chi esce per sbaglio riapre il link, tocca «Rientra nella partita» o rimette c
 
 ## Controllo delle parole
 
-Ogni parola viene cercata nell'elenco della sua categoria (cartella `parole/`), direttamente sul telefono. Se non c'è vale zero e il gioco dice perché. Nessun elenco è completo: una parola vera ma assente si recupera se almeno metà degli altri giocatori tocca «Vale lo stesso».
+Ogni parola viene cercata nell'elenco della sua categoria (cartella `parole/`), direttamente sul telefono. Se non c'è vale zero e il gioco dice perché. Nessun elenco è completo, quindi l'ultima parola è dei giocatori: toccando i punti di un altro si possono portare a 10, 5 o 0, sia per le parole respinte sia per quelle accettate. Il cambio vale quando è d'accordo almeno metà degli altri. Si può fare mentre si scoprono le parole (il tempo si ferma) oppure dopo, dalla pagella, con «Rivedi le parole».
 
-Per aggiungere parole di animali, cose, mestieri, colori, frutta o nomi si scrive nei file di `strumenti/a-mano/` e si rilancia `strumenti/costruisci_elenchi.py` con le fonti qui sotto.
+Per aggiungere parole di animali, cose, indumenti, mestieri, colori, frutta o nomi si scrive nei file di `strumenti/a-mano/` e si rilancia `strumenti/costruisci_elenchi.py` con le fonti qui sotto.
 
 ## Com'è fatto
 

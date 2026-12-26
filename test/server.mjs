@@ -2,7 +2,7 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 import { createWebSocketStream, WebSocketServer } from 'ws'; import Aedes from 'aedes';
 const radice = path.resolve(import.meta.dirname, '..');
-const tipi = { html: 'text/html', js: 'text/javascript', css: 'text/css', woff2: 'font/woff2', png: 'image/png', txt: 'text/plain', webmanifest: 'application/manifest+json' };
+const tipi = { html: 'text/html', js: 'text/javascript', css: 'text/css', woff2: 'font/woff2', png: 'image/png', svg: 'image/svg+xml', txt: 'text/plain', webmanifest: 'application/manifest+json' };
 export function sito(porta) {
   const s = http.createServer((q, r) => {
     let f = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (f.endsWith('/')) f += 'index.html';

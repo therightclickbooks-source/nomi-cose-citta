@@ -7,9 +7,10 @@ export const CATEGORIE = [
   { id: 'citta', nome: 'Città', uno: 'una città', tra: 'tra le città' },
   { id: 'animali', nome: 'Animali', uno: 'un animale', tra: 'tra gli animali' },
   { id: 'cose', nome: 'Cose', uno: 'una cosa', tra: 'tra le cose' },
+  { id: 'indumenti', nome: 'Indumenti e accessori', corto: 'Indumenti', uno: 'una cosa da indossare', tra: 'tra le cose da indossare' },
   { id: 'mestieri', nome: 'Mestieri', uno: 'un mestiere', tra: 'tra i mestieri' },
   { id: 'colori', nome: 'Colori', uno: 'un colore', tra: 'tra i colori' },
-  { id: 'frutta', nome: 'Frutta e verdura', uno: 'un frutto o una verdura', tra: 'tra frutta e verdura' },
+  { id: 'frutta', nome: 'Frutta e verdura', corto: 'Frutta, verdura', uno: 'un frutto o una verdura', tra: 'tra frutta e verdura' },
 ];
 export const CAT = Object.fromEntries(CATEGORIE.map(c => [c.id, c]));
 const PROPRI = new Set(['nomi', 'cognomi', 'citta']); // qui non si toccano plurali e femminili: Mario e Maria sono due nomi
@@ -17,7 +18,7 @@ const PROPRI = new Set(['nomi', 'cognomi', 'citta']); // qui non si toccano plur
 /** Lettere del foglio: H e Q restano fuori. */
 export const LETTERE = [...'ABCDEFGILMNOPRSTUVZ'];
 /** Caselle spente per tutti con certe lettere, perché non esiste una parola facile. */
-export const SPENTE = { colori: 'DEUZ', frutta: 'EG' };
+export const SPENTE = { colori: 'DEUZ', frutta: 'EG', indumenti: 'ENU' };
 export const attive = (categorie, lettera) => categorie.filter(c => !SPENTE[c]?.includes(lettera));
 
 export const chiave = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
@@ -71,6 +72,7 @@ function trova(cat, testo, E = elenchi) {
   const k = chiave(testo), el = E[cat], c = el.ha(k), generi = GENERI.has(cat);
   if (PROPRI.has(cat)) return c ? k : null;
   if (cat === 'colori') { const p = chiave(testo.trim().split(/[\s'’-]+/)[0]); if (p !== k && trova(cat, p, E)) return radice(p); } // "verde acqua" è pur sempre verde
+  if (cat === 'indumenti') { const p = testo.trim().split(/[\s'’-]+/)[0]; if (chiave(p) !== k && chiave(p).length > 3) { const t = trova(cat, p, E); if (t) return t; } } // occhiali da sole sono occhiali
   const s = forme(k, generi).find(f => el.ha(f)); // mele e mela, cuoca e cuoco sono la stessa parola
   if (c || s) return generi ? radice(k) : s || k;
   const pezzi = testo.trim().split(/[\s'’-]+/).filter(Boolean); // "matita rossa": conta matita
@@ -80,7 +82,8 @@ function trova(cat, testo, E = elenchi) {
 
 /**
  * Verdetto automatico. esito: 'vale' | 'no'. k: forma per il confronto. perche: motivo da mostrare.
- * ricorso: true se gli altri giocatori possono salvarla (parola non trovata, non vuota e con la lettera giusta).
+ * ricorso: true se il gioco propone subito agli altri di salvarla (parola non trovata, ma con la lettera giusta).
+ * Gli altri possono comunque cambiare i punti di qualunque parola scritta.
  */
 export function controlla(cat, lettera, testo, E = elenchi) {
   const t = String(testo ?? '').trim(), k = chiave(t), c = CAT[cat];
@@ -93,8 +96,8 @@ export function controlla(cat, lettera, testo, E = elenchi) {
   if (E.volgari.ha(k)) return { esito: 'no', k, perche: 'parola vietata', brutta: true };
   // non risulta: si spiega perché, così gli altri sanno se salvarla
   let perche, forse = '';
-  const nota = E.dizionario.ha(k), altra = ['animali', 'mestieri', 'frutta', 'cose', 'citta'].find(o => o !== cat && (o !== 'citta' || !nota) && (E[o].ha(k) || (!nota && trova(o, t, E))));
-  if (altra) perche = `è ${CAT[altra].uno}, non ${c.uno}`;
+  const nota = E.dizionario.ha(k), altra = ['animali', 'mestieri', 'frutta', 'indumenti', 'cose', 'citta'].find(o => o !== cat && (o !== 'citta' || !nota) && (E[o].ha(k) || (!nota && trova(o, t, E))));
+  if (altra) perche = cat !== 'indumenti' ? `è ${CAT[altra].uno}, non ${c.uno}` : altra === 'cose' ? 'non si indossa' : `è ${CAT[altra].uno}, non si indossa`;
   else if (nota) perche = `esiste, ma non risulta ${c.tra}`;
   else {
     if (cat !== 'nomi' && cat !== 'cognomi' && k.length > 3) forse = E[cat].con(k[0]).filter(v => quasi(k, v)).sort((x, y) => y.length - x.length)[0] || ''; // prima le lettere dimenticate
@@ -103,8 +106,8 @@ export function controlla(cat, lettera, testo, E = elenchi) {
   return { esito: 'no', k: forse ? trova(cat, forse, E) : k, perche, forse, ricorso: true };
 }
 
-/** Punti di una categoria. voci: [{p, esito, k}] → {p: punti}. Unica 10, uguale a un'altra 5, non valida 0. */
+/** Punti di una categoria. voci: [{p, esito, k, o}] → {p: punti}. Unica 10, uguale a un'altra 5, non valida 0. o: punti decisi dal gruppo (5 o 10). */
 export function punti(voci) {
-  const n = {}; for (const v of voci) if (v.esito === 'vale') n[v.k] = (n[v.k] || 0) + 1;
-  return Object.fromEntries(voci.map(v => [v.p, v.esito !== 'vale' ? 0 : n[v.k] > 1 ? 5 : 10]));
+  const n = {}; for (const v of voci) if (v.esito === 'vale' && v.o !== 10) n[v.k] = (n[v.k] || 0) + 1; // dichiarata diversa dal gruppo: non è più uguale a nessuna
+  return Object.fromEntries(voci.map(v => [v.p, v.esito !== 'vale' ? 0 : v.o || (n[v.k] > 1 ? 5 : 10)]));
 }
