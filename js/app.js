@@ -37,7 +37,7 @@ function avviso(t) { const a = $('avviso'); a.textContent = t; a.classList.add('
 
 $('quaderno').innerHTML = copertina;
 document.querySelectorAll('.indietro').forEach(b => { b.innerHTML = ICONE.indietro; });
-document.querySelectorAll('.esci').forEach(b => { b.innerHTML = ICONE.esci; b.onclick = () => $('chiudi').showModal(); });
+document.querySelectorAll('.esci').forEach(b => { b.innerHTML = ICONE.esci; b.onclick = () => { $('x-testo').textContent = aMeta() ? `Gli altri continuano. Puoi rientrare quando vuoi con il codice ${G.codice}: ritrovi il tuo posto e i tuoi punti.` : 'Gli altri restano nella stanza.'; $('chiudi').showModal(); }; });
 const audio = document.querySelectorAll('.audio'), disegnaAudio = () => audio.forEach(b => { b.innerHTML = ICONE[muto]; b.setAttribute('aria-label', muto ? 'Accendi i suoni' : 'Spegni i suoni'); });
 audio.forEach(b => { b.onclick = () => { zitto(!muto); disegnaAudio(); }; }); disegnaAudio();
 addEventListener('pointerdown', sveglia, true); addEventListener('keydown', sveglia, true);
@@ -57,6 +57,7 @@ $('crea').querySelector('form').onsubmit = e => {
 $('entra').querySelector('form').onsubmit = e => {
   e.preventDefault(); const n = nomePulito($('e-nome').value), c = $('e-codice').value;
   if (!codiceBuono(c)) { $('e-errore').textContent = 'Il codice ha cinque lettere, senza vocali. Ricontrollalo.'; return; }
+  const d = recente(MEM.leggi('partita')); if (d?.codice === c && stessoNome(d.S.n, n)) return riprendi(d); // ero già dentro: stesso posto, stessi punti
   MEM.scrivi('nome', n); avvia({ codice: c, S: nuovoStato(nuovoId(), n), R: null });
 };
 // il foglio con i suoi buchi resta sul telefono: anche in una stanza nuova le lettere già uscite non tornano prima delle altre
@@ -67,9 +68,13 @@ const codiceBuono = c => c.length === 5 && [...c].every(l => CONSONANTI.includes
 // ───────────────────────── stato condiviso ─────────────────────────
 // Quello che pubblico io: p id, n nome, c colore, s simbolo, r revisione, o orologio, u uscito, k lettera a cui si riferisce il resto,
 // b dove ho bucato, st ho premuto STOP, f caselle piene, w parole (solo a tempo scaduto), vo parole altrui che accetto,
+// z chiedo di entrare a partita cominciata, q chi occupa il posto (vedi TURNI),
 // via quante volte sono uscito dal gioco mentre si scriveva, R la regia (solo se sono il capo).
 
-function nuovoStato(p, n) { const g = MEM.leggi('gusti') || {}; return { v: 1, p, n, c: M.COLORI[g.c] ? g.c : caso(1, Object.keys(M.COLORI)), s: M.SEGNI.includes(g.s) ? g.s : caso(1, M.SEGNI), r: 1, o: 0, u: 0, k: 0, b: null, st: 0, f: 0, w: null, vo: [], via: 0, R: null }; }
+// Lo stesso posto può essere aperto due volte (link riaperto, altro telefono): vale chi ha q più alto.
+// q = passaggi di telefono * TURNI + ora di apertura.
+const TURNI = 1e13, passaggi = q => Math.floor((q || 0) / TURNI);
+function nuovoStato(p, n) { const g = MEM.leggi('gusti') || {}; return { v: 1, p, n, c: M.COLORI[g.c] ? g.c : caso(1, Object.keys(M.COLORI)), s: M.SEGNI.includes(g.s) ? g.s : caso(1, M.SEGNI), r: 1, o: 0, u: 0, k: 0, b: null, st: 0, f: 0, w: null, vo: [], via: 0, z: 0, q: 0, R: null }; }
 
 // I dati arrivano da altri telefoni: si accetta solo la forma prevista.
 const eId = x => typeof x === 'string' && /^[a-z0-9]{3,12}$/.test(x), int = (x, a = 0, b = 1e9) => Number.isInteger(x) && x >= a && x <= b, num = x => typeof x === 'number' && Number.isFinite(x);
@@ -92,7 +97,7 @@ function sanaR(R) {
 function sano(o) {
   if (!o || o.v !== 1 || !eId(o.p) || !int(o.r)) return null;
   return { v: 1, ...persona(o), r: o.r, o: num(o.o) ? o.o : 0, u: o.u ? 1 : 0, k: int(o.k) ? o.k : 0, b: Array.isArray(o.b) && num(o.b[0]) && num(o.b[1]) ? [o.b[0], o.b[1]] : null, st: o.st ? 1 : 0, f: int(o.f, 0, 8) ? o.f : 0,
-    w: Array.isArray(o.w) ? o.w.slice(0, 8).map(x => pulisci(x, 28)) : null, vo: Array.isArray(o.vo) ? o.vo.filter(x => typeof x === 'string' && x.length < 40).slice(0, 80) : [], via: int(o.via, 0, 99) ? o.via : 0, R: o.R?.k === o.p ? sanaR(o.R) : null };
+    w: Array.isArray(o.w) ? o.w.slice(0, 8).map(x => pulisci(x, 28)) : null, vo: Array.isArray(o.vo) ? o.vo.filter(x => typeof x === 'string' && x.length < 40).slice(0, 80) : [], via: int(o.via, 0, 99) ? o.via : 0, z: o.z === 0 ? 0 : 1, q: int(o.q, 0, 9e15) ? o.q : 0, R: o.R?.k === o.p ? sanaR(o.R) : null };
 }
 
 const io = () => G.S.p, capo = () => G.R?.k === io();
@@ -106,7 +111,9 @@ const inGioco = p => G.R.ord.find(x => x.p === p), nomeDi = p => inGioco(p)?.n |
 const turno = () => G.R.ord[G.R.tu];
 
 async function avvia({ codice, S, R }) {
-  const g = G = { codice, S, R, P: new Map(), arrivi: [], scarti: new Map(), linea: [0, 3], da: Date.now(), bozza: MEM.leggi('bozza', 'sessionStorage') || {}, firma: {} };
+  const g = G = { codice, S, R, P: new Map(), arrivi: [], scarti: new Map(), linea: [0, 3], da: Date.now(), bozza: MEM.leggi('bozza') || {}, firma: {} };
+  if (g.bozza.c !== codice) g.bozza = {};
+  S.z ||= 0; S.q = passaggi(S.q) * TURNI + Date.now();
   carica().then(() => G === g && aggiorna()).catch(() => {}); // gli elenchi delle parole si scaricano mentre si aspetta
   vai('sala'); aggiorna();
   try {
@@ -116,6 +123,10 @@ async function avvia({ codice, S, R }) {
         const era = g.P.get(id); if (era && era.st.r >= st.r) return;
         g.P.set(id, { st, seen: vivo ? Date.now() : era?.seen || 0 }); if (!g.arrivi.includes(id)) g.arrivi.push(id);
         aggiorna();
+      },
+      doppio(o, vivo) {
+        if (G !== g) return; const q = int(o.q, 0, 9e15) ? o.q : 0;
+        if (q > S.q) altrove(passaggi(q) > passaggi(S.q)); else if (q < S.q && vivo) pubblica(); // la finestra vecchia ha parlato sopra di me
       },
       visto(id, o) {
         if (G !== g) return;
@@ -131,7 +142,7 @@ async function avvia({ codice, S, R }) {
 }
 function pubblica() { if (!G) return; const S = G.S; S.r++; S.o = Date.now(); S.R = capo() ? G.R : null; G.rete?.pubblica(structuredClone(S)); salva(); }
 function salva() { if (G.R && (capo() || G.R.buchi.length)) MEM.scrivi('foglio', { seme: G.R.seme, buchi: G.R.buchi, let: G.R.let }); const d = { codice: G.codice, S: G.S, R: G.R, t: Date.now() }; MEM.scrivi('partita', d); MEM.scrivi('partita', d, 'sessionStorage'); }
-function dimentica() { for (const d of ['localStorage', 'sessionStorage']) { MEM.scrivi('partita', null, d); MEM.scrivi('bozza', null, d); } }
+function dimentica() { MEM.scrivi('partita', null); MEM.scrivi('partita', null, 'sessionStorage'); MEM.scrivi('bozza', null); }
 
 // ───────────────────────── avanzamento ─────────────────────────
 
@@ -142,17 +153,17 @@ function aggiorna() {
   G.R = R; if (!R) return disegnaSala();
   if (R.fase !== 'sala' && G.S.k !== M.giro(R)) { // lettera nuova: si azzerano le mie mosse
     Object.assign(G.S, { k: M.giro(R), b: null, st: 0, f: 0, w: null, vo: [], via: 0 }); G.bucato = false;
-    if (G.bozza.k !== G.S.k) G.bozza = { k: G.S.k, w: {} };
+    if (G.bozza.k !== G.S.k) G.bozza = { c: G.codice, k: G.S.k, w: {} };
     pubblica();
   }
   if (capo()) guida(); else sorveglia();
   consegna(); disegna();
 }
 const inSala = () => { const l = G.arrivi.filter(p => presente(p) && G.P.get(p)?.st); return (capo() ? [io(), ...l] : G.R ? [G.R.k, ...[io(), ...l].filter(p => p !== G.R.k)] : [io()]).filter(p => statoDi(p)); };
-const contesto = () => ({ ora: Date.now(), stato: statoDi, presente, arrivi: G.arrivi.filter(presente).map(statoDi) });
+const contesto = () => ({ ora: Date.now(), stato: statoDi, presente, arrivi: G.arrivi.filter(presente).map(statoDi).filter(s => s.z) });
 
 function guida(salta = false) { // solo il capo
-  if (G.R.fase === 'sala' || (G.R.ord.length > 1 && !G.linea[0])) return; // senza rete non si va avanti da soli
+  if (G.R.fase === 'sala' || (G.R.ord.length > 1 && (!G.linea[0] || Date.now() - G.da < 1500))) return; // senza rete non si va avanti da soli; appena rientrato ascolto prima gli altri
   if (G.R.fase === 'raccolta' && !pronti()) return;
   if (!inGioco(io())) return;
   for (let k = 0; k < 4; k++) { const n = M.passo(G.R, contesto(), salta && !k); if (!n) return; G.R = n; if (G.S.k !== M.giro(n)) return queueMicrotask(aggiorna); pubblica(); }
@@ -160,7 +171,7 @@ function guida(salta = false) { // solo il capo
 function sorveglia() { // il capo non dà più notizie: continua il primo che è ancora collegato
   const R = G.R; if (!G.linea[0] || (appenaQui() && !statoDi(R.k)?.u) || presente(R.k)) return;
   const lista = R.fase === 'sala' ? [io(), ...G.arrivi].sort() : R.ord.map(p => p.p), primo = lista.find(p => p !== R.k && presente(p));
-  if (!primo && R.fase !== 'sala' && [io(), ...G.arrivi].sort().find(presente) === io()) { G.R = M.ricomincia(M.subentra(R, io(), 0)); pubblica(); return queueMicrotask(aggiorna); } // stanza abbandonata: si riparte
+  if (!primo && R.fase !== 'sala' && (G.S.z || R.fase === 'fine' || Date.now() - G.da > 60000) && [io(), ...G.arrivi].sort().find(presente) === io()) { G.R = M.ricomincia(M.subentra(R, io(), 0)); pubblica(); return queueMicrotask(aggiorna); } // stanza abbandonata: si riparte
   if (primo !== io()) return;
   G.R = M.subentra(R, io(), scarto(R.k)); pubblica(); queueMicrotask(aggiorna);
 }
@@ -226,9 +237,26 @@ $('s-copia').onclick = async () => { try { await navigator.clipboard.writeText(l
 $('s-invia').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent('Giochiamo a Nomi, cose, città? Apri il link ed entri nella stanza: ' + linkStanza()), '_blank', 'noopener');
 
 function disegnaAttesa() {
-  vai('attesa'); const R = G.R, piena = R.ord.length >= M.MAX;
-  $('a-testo').textContent = piena ? 'Ci sono già dieci giocatori: appena la partita finisce puoi entrare nella prossima.' : R.fase === 'fine' || R.m + 1 >= R.op.n ? 'Questa è l\'ultima lettera: entri nella prossima partita.' : 'Entri dalla prossima lettera. Tieni aperta questa pagina.';
-  if (nuovo('attesa', R.ord)) $('a-lista').replaceChildren(...R.ord.map(p => { const li = el('li'); li.innerHTML = bollino(p); li.append(p.n); return li; }));
+  vai('attesa'); const R = G.R, S = G.S, piena = R.ord.length >= M.MAX, subito = M.AMMETTE.includes(R.fase), ultima = !subito && (R.fase === 'fine' || R.m + 1 >= R.op.n);
+  const liberi = R.ord.filter(p => libero(p.p)), omonimo = R.ord.find(p => stessoNome(p.n, S.n)), controllo = !!omonimo && !libero(omonimo.p) && Date.now() - G.da < LIBERO + 500;
+  $('a-testo').textContent = controllo && !S.z ? `C'è già un posto a nome ${omonimo.n}. Se è il tuo, aspetta qualche secondo: controllo se è libero.`
+    : piena ? 'Ci sono già dieci giocatori: appena la partita finisce puoi entrare nella prossima.' : ultima ? 'Questa è l\'ultima lettera: resta qui ed entri nella prossima partita.'
+    : S.z ? (subito ? 'Ti faccio posto…' : 'Entri dalla prossima lettera. Tieni aperta questa pagina.') : subito ? 'Puoi entrare adesso e giocare già questa lettera.' : 'Stanno scoprendo le parole: puoi entrare dalla prossima lettera.';
+  const b = $('a-entra'); b.hidden = !!S.z || piena || ultima; b.disabled = controllo; b.textContent = controllo ? 'Controllo i posti…' : liberi.length ? 'Entra come nuovo giocatore' : subito ? 'Entra adesso' : 'Entra dalla prossima lettera';
+  $('a-posti').hidden = !liberi.length;
+  if (nuovo('posti', liberi.map(p => [p, M.totale(R, p.p)]))) $('a-liberi').replaceChildren(...liberi.map(p => { const b = el('button', 'posto'), t = M.totale(R, p.p); b.type = 'button'; b.innerHTML = bollino(p); b.append(el('b', '', p.n), el('span', '', t === 1 ? '1 punto' : `${t} punti`)); b.onclick = () => prendiPosto(p.p); return b; }));
+  const altri = R.ord.filter(p => !liberi.includes(p)); $('a-altri').hidden = !altri.length;
+  if (nuovo('attesa', altri)) $('a-lista').replaceChildren(...altri.map(p => { const li = el('li'); li.innerHTML = bollino(p); li.append(p.n); return li; }));
+}
+$('a-entra').onclick = () => { if (!G || G.S.z) return; G.S.z = 1; pubblica(); aggiorna(); };
+// Un posto è libero se chi lo occupava è uscito o non dà notizie da un po'.
+const LIBERO = Math.max(5500, ASSENTE * .7), libero = p => p !== io() && (!!statoDi(p)?.u || Date.now() - Math.max(G.P.get(p)?.seen || 0, G.da) > LIBERO);
+const stessoNome = (a, b) => a.toLowerCase() === b.toLowerCase() || (!!chiave(a) && chiave(a) === chiave(b));
+/** Rientro da un altro telefono: prendo il posto di prima, con i suoi punti. */
+function prendiPosto(id) {
+  const g = G, o = inGioco(id), v = g.P.get(id)?.st; if (!o || !libero(id)) return;
+  const S = { ...nuovoStato(id, o.n), c: o.c, s: o.s, r: (v?.r || 0) + 1000, q: (passaggi(v?.q) + 1) * TURNI }; if (v) for (const k of ['k', 'b', 'st', 'f', 'w', 'vo', 'via']) S[k] = v[k];
+  g.rete?.pubblica({ ...g.S, u: 1, r: g.S.r + 1, R: null }); g.rete?.chiudi([g.S.p]); G = null; suona('arriva'); avvia({ codice: g.codice, S, R: g.R });
 }
 
 // ───────────────────────── si buca ─────────────────────────
@@ -275,7 +303,7 @@ function disegnaBuca() {
   const scoperta = mostra && dt > 1700; $('b-lettera').hidden = !scoperta;
   if (scoperta) { $('b-lettera').firstChild.textContent = R.let; $('b-lettera').lastChild.textContent = `Pronti con le dita: si parte tra ${Math.max(1, Math.ceil((M.T.mostra - dt) / 1000))}`; }
   const prima = R.buchi.slice(0, mostra ? -1 : undefined); $('b-uscite').hidden = scoperta;
-  if (nuovo('uscite', [prima, R.m, R.let, mio && !mostra])) { $('b-uscite').classList.toggle('tante', prima.length > 7); $('b-uscite').replaceChildren(...(mio && !mostra ? [el('p', '', 'Trascina la matita dove vuoi e alza il dito per bucare.')] : []), el('span', '', `Lettera ${R.m + 1} di ${R.op.n}${prima.length ? '. Già uscite:' : R.let && !mostra ? '. Foglio nuovo: sono uscite tutte!' : ''}`), ...prima.map(b => el('i', '', b[2]))); }
+  if (nuovo('uscite', [prima, R.m, R.let, mio && !mostra])) { $('b-uscite').classList.toggle('tante', prima.length > 7); $('b-uscite').replaceChildren(...(mio && !mostra ? [el('p', '', 'Trascina la matita dove vuoi e alza il dito per bucare.')] : []), el('span', '', `Lettera ${R.m + 1} di ${R.op.n}, stanza ${G.codice}${prima.length ? '. Già uscite:' : R.let && !mostra ? '. Foglio nuovo: sono uscite tutte!' : ''}`), ...prima.map(b => el('i', '', b[2]))); }
 }
 
 // ───────────────────────── si scrive ─────────────────────────
@@ -285,7 +313,7 @@ const iniziaBene = (v, l) => { const k = chiave(v); return k.length > 1 && k[0] 
 function conta() { const R = G.R, tutti = campi(), pieni = tutti.filter(c => c.value.trim()).length, buoni = tutti.filter(c => iniziaBene(c.value, R.let)).length; return { tutti: tutti.length, pieni, buoni }; }
 let orF;
 function scrittoQualcosa(c) {
-  const R = G.R, v = c.value; G.bozza.w[c.dataset.c] = v; MEM.scrivi('bozza', G.bozza, 'sessionStorage');
+  const R = G.R, v = c.value; G.bozza.w[c.dataset.c] = v; MEM.scrivi('bozza', G.bozza);
   c.parentNode.classList.toggle('male', !!chiave(v) && chiave(v)[0] !== R.let.toLowerCase()); disegnaStop();
   clearTimeout(orF); orF = setTimeout(() => { if (G?.R && G.S.k === M.giro(G.R) && !G.S.w) { const f = conta().buoni; if (f !== G.S.f) { G.S.f = f; pubblica(); } } }, 700);
 }
@@ -366,7 +394,7 @@ function disegnaPunti() {
     if (G.suonato !== M.giro(R) + R.fase) { G.suonato = M.giro(R) + R.fase; suona(fine ? 'vince' : 'lettera'); if (fine) vibra([60, 60, 60, 60, 200]); }
   }
   $('p-esci').hidden = !fine; $('p-barra').hidden = fine; $('p-avanti').hidden = !capo();
-  $('p-nota').textContent = capo() ? '' : fine ? `${nomeDi(R.k)} può far partire un'altra partita: resta qui.` : '';
+  $('p-nota').textContent = (fine && !capo() ? `${nomeDi(R.k)} può far partire un'altra partita: resta qui. ` : '') + `Codice della stanza: ${G.codice}`;
   if (fine) $('p-avanti').textContent = 'Giochiamo di nuovo'; else { $('p-avanti').textContent = 'Prossima lettera'; $('p-barra').firstChild.style.transform = `scaleX(${Math.min(1, Math.max(0, dt / M.T.punti))})`; }
 }
 $('p-avanti').onclick = () => { if (!capo()) return; if (G.R.fase === 'fine') { G.R = M.ricomincia(G.R); pubblica(); } else guida(true); aggiorna(); };
@@ -376,18 +404,27 @@ $('p-esci').onclick = () => esci();
 
 function esci() {
   const g = G; if (!g) return vai('casa');
+  const torna = aMeta(); // esco a metà partita: il posto resta mio e posso rientrare
   if (capo() && g.R.fase === 'sala' && !g.arrivi.some(presente)) g.R = null;
-  g.S.u = 1; const S = { ...g.S, r: g.S.r + 1, o: Date.now(), R: g.R?.k === g.S.p ? g.R : null }; g.rete?.pubblica(S);
+  const S = { ...g.S, u: 1, r: g.S.r + 1, o: Date.now(), R: g.R?.k === g.S.p ? g.R : null }; g.rete?.pubblica(S);
   g.rete?.chiudi(g.arrivi.some(p => presente(p)) ? [] : [g.S.p, ...g.arrivi]); // l'ultimo che esce pulisce i server
-  G = null; dimentica(); togliCancelletto(); vai('casa'); lampada?.release?.().catch(() => {}); lampada = null;
+  G = null; if (torna) { MEM.scrivi('partita', null, 'sessionStorage'); MEM.scrivi('partita', { codice: g.codice, S: { ...S, R: null }, R: g.R, t: Date.now() }); } else dimentica();
+  lascia();
+}
+const aMeta = () => !!G?.R && !['sala', 'fine'].includes(G.R.fase) && !!inGioco(io());
+function lascia() { togliCancelletto(); vai('casa'); lampada?.release?.().catch(() => {}); lampada = null; }
+/** Il mio posto è stato riaperto altrove: qui mi fermo, senza toccare la partita. */
+function altrove(altroTelefono) {
+  const g = G; g.rete?.chiudi(); G = null; if (altroTelefono) dimentica(); else MEM.scrivi('partita', null, 'sessionStorage');
+  lascia(); avviso(altroTelefono ? 'Il tuo posto è passato a un altro telefono' : 'La partita continua nell\'altra finestra');
 }
 let lampada = null; // tiene acceso lo schermo
 async function luceAccesa() { try { if (!lampada || lampada.released) lampada = await navigator.wakeLock?.request('screen'); } catch { /* non permesso */ } }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && G) { luceAccesa(); aggiorna(); } });
 
 const recente = d => d?.codice && d.S && Date.now() - d.t < 3 * 3600e3 ? d : null;
-const riprendi = d => { d.S.u = 0; avvia({ codice: d.codice, S: d.S, R: d.R?.k === d.S.p ? sanaR(d.R) : null }); };
-function preparaRiprendi() { const d = recente(MEM.leggi('partita')), b = $('riprendi'); b.hidden = !d; if (d) { b.textContent = `Riprendi la partita ${d.codice}`; b.onclick = () => riprendi(d); } }
+const riprendi = d => { d.S.u = 0; avvia({ codice: d.codice, S: d.S, R: sanaR(d.R) }); };
+function preparaRiprendi() { const d = recente(MEM.leggi('partita')), b = $('riprendi'); b.hidden = !d; $('v-crea').className = d ? 'bt b' : 'bt r'; if (d) { b.textContent = `Rientra nella partita ${d.codice}`; b.onclick = () => riprendi(d); } }
 function daIndirizzo() {
   const c = location.hash.slice(1).toUpperCase(); if (!codiceBuono(c)) return false; if (G) return G.codice === c;
   const d = recente(MEM.leggi('partita')); if (d?.codice === c) riprendi(d); else apriEntra(c); return true;

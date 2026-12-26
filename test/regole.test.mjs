@@ -99,6 +99,11 @@ test('chi sparisce non blocca nessuno, chi arriva tardi entra alla lettera dopo'
   lettera(t, 'S'); for (const p of ['a', 'b', 'c'].filter(p => p !== chi)) scrivi(t, p, { nomi: 'Sara' }, 1); t.corri(1000); assert.equal(t.R.fase, 'scopri', 'tutti hanno finito: niente attesa');
   t.fino('punti'); const d = { p: 'd', n: 'd', c: 'rosso', s: 'gatto', k: 0 }; t.S.set('d', d); t.c.arrivi = [d]; t.fino('buca'); assert.equal(t.R.ord.length, 4); assert.deepEqual(t.R.pt.d, [0]); assert.equal(new Set(t.R.ord.map(p => p.c)).size, 4);
 });
+test('chi arriva mentre si buca o si scrive gioca subito, durante il conto aspetta', () => {
+  const t = tavolo(['a', 'b'], { n: 3 }), d = n => { const x = { p: n, n, c: 'rosso', s: 'gatto', k: 0 }; t.S.set(n, x); t.c.arrivi = [x]; };
+  lettera(t, 'M'); d('c'); t.corri(250); assert.equal(t.R.fase, 'scrivi'); assert.equal(t.R.ord.length, 3); assert.deepEqual(t.R.pt.c, []); scrivi(t, 'c', { nomi: 'Mia' }); scrivi(t, 'a', { nomi: 'Marco' }, 1); t.corri(250); assert.equal(t.R.fase, 'conto');
+  d('d'); t.corri(1000); assert.equal(t.R.ord.length, 3); t.fino('punti'); assert.equal(M.totale(t.R, 'c'), 10); t.fino('buca'); assert.equal(t.R.ord.length, 4); assert.deepEqual(t.R.pt.d, [0]); assert.ok(Object.values(t.R.pt).every(x => x.length === 1));
+});
 test('cambio di capo: vince la regia più recente e il tempo resta giusto', () => {
   const t = tavolo(['a', 'b']), n = M.subentra(t.R, 'b', 7000); assert.equal(n.t, t.R.t + 7000); assert.equal(M.migliore(t.R, n), n); assert.equal(M.migliore(n, { ...t.R, rv: 999 }), n);
 });

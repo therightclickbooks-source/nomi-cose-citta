@@ -8,6 +8,7 @@ export const COLORI = { rosso: '#dc2f35', arancio: '#f07a1f', giallo: '#f6c21c',
 export const SEGNI = ['stella', 'razzo', 'gatto', 'pesce', 'fiore', 'fulmine', 'fungo', 'barca', 'aereo', 'fantasma', 'luna', 'cuore'];
 export const SCELTE = { n: [3, 5, 10], conto: [10, 20, 30] };
 export const FASI = ['sala', 'buca', 'mostra', 'scrivi', 'conto', 'raccolta', 'scopri', 'punti', 'fine'];
+export const AMMETTE = ['buca', 'mostra', 'scrivi']; // fasi in cui chi arriva gioca già la lettera in corso
 export const T = { buca: 45000, assente: 4000, mostra: 6000, massimo: 180000, raccolta: 5000, prima: 700, resta: 5000, ricorso: 6000, punti: 9000 };
 export const passoDi = n => n > 6 ? 700 : 950; // ogni quanto si scopre una parola
 
@@ -68,6 +69,12 @@ export function durataScopri(R, c) {
   return scoperte(R) + T.resta + (aperti ? T.ricorso : 0);
 }
 
+/** Fa posto a chi arriva a partita cominciata: parte da zero nelle lettere già finite. */
+function accogli(R, arrivi, finite) {
+  const nuovi = assegna(arrivi.filter(s => !R.ord.some(p => p.p === s.p)).slice(0, MAX - R.ord.length), R.ord); if (!nuovi.length) return null;
+  return { ord: [...R.ord, ...nuovi], pt: { ...R.pt, ...Object.fromEntries(nuovi.map(p => [p.p, Array(finite).fill(0)])) } };
+}
+
 /**
  * Un passo avanti, se è ora. c: { ora, stato(id), presente(id), arrivi: stati di chi vorrebbe entrare, rnd, controlla }.
  * Restituisce la nuova regia oppure null se non cambia nulla.
@@ -76,6 +83,7 @@ export function passo(R, c, salta = false) {
   const da = c.ora - R.t, q = giro(R), rnd = c.rnd || Math.random, verdetto = c.controlla || controlla;
   const st = p => { const s = c.stato(p); return s && s.k === q ? s : null; }, presenti = R.ord.filter(p => c.presente(p.p));
 
+  if (AMMETTE.includes(R.fase)) { const a = accogli(R, c.arrivi || [], R.m); if (a) return avanza(R, a); }
   if (R.fase === 'buca') {
     const chi = R.ord[R.tu], b = st(chi.p)?.b;
     let { seme, h } = b ? prova(R, b[0], b[1]) : { seme: R.seme, h: null };
@@ -115,9 +123,7 @@ export function passo(R, c, salta = false) {
   }
   if (R.fase === 'punti') {
     if (!salta && da < T.punti) return null;
-    const nuovi = assegna((c.arrivi || []).filter(s => !R.ord.some(p => p.p === s.p)).slice(0, MAX - R.ord.length), R.ord), ord = [...R.ord, ...nuovi];
-    const pt = { ...R.pt }; for (const p of nuovi) pt[p.p] = Array(R.m + 1).fill(0); // chi arriva tardi parte da zero
-    const S = { ...R, ord }; return avanza(S, { m: R.m + 1, pt, tu: prossimo(S, R.tu + 1, c.presente), fase: 'buca', t: c.ora, ...foglioPronto(R, rnd), stop: null, w: {}, es: {}, j: 0, via: {} });
+    const S = { ...R, ...accogli(R, c.arrivi || [], R.m + 1) }; return avanza(S, { m: R.m + 1, tu: prossimo(S, R.tu + 1, c.presente), fase: 'buca', t: c.ora, ...foglioPronto(R, rnd), stop: null, w: {}, es: {}, j: 0, via: {} });
   }
   return null;
 }

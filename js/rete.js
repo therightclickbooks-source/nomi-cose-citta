@@ -16,7 +16,7 @@ const enc = new TextEncoder(), dec = new TextDecoder();
 const impronta = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)));
 const esa = u => [...u].map(b => b.toString(16).padStart(2, '0')).join('');
 
-/** cb: stato(id, dati, dalVivo) · visto(id, orologio) · lampo(dati) · linea(collegati, totale) */
+/** cb: stato(id, dati, dalVivo) · doppio(dati, dalVivo) · visto(id, orologio) · lampo(dati) · linea(collegati, totale) */
 export async function apriRete(codice, id, cb) {
   const radice = `${PREFISSO}/${esa((await impronta(`stanza/${codice}`)).slice(0, 12))}`;
   const chiave = await crypto.subtle.importKey('raw', await impronta(`chiave/${codice}`), 'AES-GCM', false, ['encrypt', 'decrypt']);
@@ -42,7 +42,8 @@ export async function apriRete(codice, id, cb) {
       if (!o || typeof o !== 'object') return;
       const [, , tipo, chi] = tema.split('/');
       if (tipo === 's') {
-        if (chi === id || o.p !== chi) return;
+        if (o.p !== chi) return;
+        if (chi === id) return cb.doppio(o, !tenuto); // è il mio stesso posto: eco, oppure un'altra finestra o un altro telefono
         if (!tenuto) cb.visto(chi, o.o);
         if ((viste.get(chi) ?? -1) >= o.r) return; // stesso messaggio arrivato da un altro server
         viste.set(chi, o.r);

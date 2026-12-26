@@ -24,6 +24,10 @@ Il foglio ha 19 lettere: mancano H, Q e quelle straniere. Con D, E, U, Z non si 
 
 Chi crea la partita può cambiare il numero di lettere (3, 5, 10), i secondi dopo lo STOP (10, 20, 30) e spegnere delle categorie per i più piccoli.
 
+## Uscire e rientrare
+
+Chi esce per sbaglio riapre il link, tocca «Rientra nella partita» o rimette codice e nome: ritrova posto, punti e parole già scritte. Da un altro telefono si entra con il codice e si tocca il proprio nome. Chi non c'era può entrare a partita cominciata, partendo da zero.
+
 ## Controllo delle parole
 
 Ogni parola viene cercata nell'elenco della sua categoria (cartella `parole/`), direttamente sul telefono. Se non c'è vale zero e il gioco dice perché. Nessun elenco è completo: una parola vera ma assente si recupera se almeno metà degli altri giocatori tocca «Vale lo stesso».

@@ -15,14 +15,14 @@
 <link rel="icon" href="img/icona-192.png">
 <link rel="apple-touch-icon" href="img/icona-192.png">
 <link rel="preload" href="fonts/corsivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/stile.css?v=2">
+<link rel="stylesheet" href="css/stile.css?v=3">
 </head>
 <body>
 
 <section id="casa" class="schermo attivo">
   <h1 class="nascosto">Nomi, cose, città</h1>
   <svg id="quaderno" viewBox="0 0 370 480" aria-hidden="true"></svg>
-  <div class="azioni"><button id="riprendi" class="bt b" hidden></button><button id="v-crea" class="bt r">Crea una partita</button><button id="v-entra" class="bt b">Entra con il codice</button></div>
+  <div class="azioni"><button id="riprendi" class="bt r" hidden></button><button id="v-crea" class="bt r">Crea una partita</button><button id="v-entra" class="bt b">Entra con il codice</button></div>
 </section>
 
 <section id="crea" class="schermo modulo">
@@ -54,7 +54,10 @@
   <div class="fondo"><button id="s-invia" class="bt w">Invita su WhatsApp</button><button id="s-via" class="bt r" hidden>Si comincia</button></div>
 </section>
 
-<section id="attesa" class="schermo"><header><button class="tondo indietro" aria-label="Esci"></button><h2>La partita è già cominciata</h2></header><div class="corpo"><p id="a-testo"></p><ul id="a-lista"></ul></div></section>
+<section id="attesa" class="schermo"><header><button class="tondo indietro" aria-label="Esci"></button><h2>La partita è già cominciata</h2></header><div class="corpo"><p id="a-testo" role="status"></p>
+  <div id="a-posti" hidden><h3>Eri già in partita? Tocca il tuo nome</h3><div id="a-liberi"></div></div>
+  <div id="a-altri"><h3>Stanno giocando</h3><ul id="a-lista"></ul></div></div>
+  <div class="fondo"><button id="a-entra" class="bt r" hidden></button></div></section>
 
 <section id="buca" class="schermo">
   <header><span id="b-chi"></span><h2 id="b-titolo" aria-live="polite"></h2><button class="tondo audio"></button><button class="tondo esci" aria-label="Esci dalla partita"></button></header>
@@ -80,11 +83,11 @@
   <div class="fondo"><div id="p-barra"><i></i></div><button id="p-avanti" class="bt r"></button><button id="p-esci" class="bt b" hidden>Esci dalla stanza</button></div>
 </section>
 
-<dialog id="chiudi"><h2>Vuoi uscire?</h2><p>Gli altri continuano senza di te.</p><button id="x-no" class="bt r">Resto</button><button id="x-si" class="bt b">Esco</button></dialog>
+<dialog id="chiudi"><h2>Vuoi uscire?</h2><p id="x-testo"></p><button id="x-no" class="bt r">Resto</button><button id="x-si" class="bt b">Esco</button></dialog>
 <div id="avviso" role="status"></div>
 <!-- numero di versione: va aumentato a ogni modifica, così i telefoni non mescolano file vecchi e nuovi -->
-<script type="importmap">{"imports":{"./js/disegni.js":"./js/disegni.js?v=2","./js/foglio.js":"./js/foglio.js?v=2","./js/parole.js":"./js/parole.js?v=2","./js/partita.js":"./js/partita.js?v=2","./js/rete.js":"./js/rete.js?v=2","./js/suoni.js":"./js/suoni.js?v=2"}}</script>
+<script type="importmap">{"imports":{"./js/disegni.js":"./js/disegni.js?v=3","./js/foglio.js":"./js/foglio.js?v=3","./js/parole.js":"./js/parole.js?v=3","./js/partita.js":"./js/partita.js?v=3","./js/rete.js":"./js/rete.js?v=3","./js/suoni.js":"./js/suoni.js?v=3"}}</script>
 <script src="vendor/qrcode.js"></script>
-<script type="module" src="js/app.js?v=2"></script>
+<script type="module" src="js/app.js?v=3"></script>
 </body>
 </html>
