@@ -1,7 +1,7 @@
 // Svolgimento della partita. Un solo telefono, il capo, fa avanzare la "regia" R; gli altri mandano le proprie mosse
 // e mostrano quello che dice R. Se il capo sparisce, un altro prosegue dalla copia che ha già.
-import { CATEGORIE, attive, controlla, punti } from './parole.js';
-import { posti, colpisci, aCaso } from './foglio.js';
+import { CATEGORIE, LETTERE, attive, controlla, punti } from './parole.js';
+import { posti, colpisci, primoBuco, aCaso } from './foglio.js';
 
 export const MAX = 10;
 export const COLORI = { rosso: '#dc2f35', arancio: '#f07a1f', giallo: '#f6c21c', verde: '#2f9a4a', acqua: '#17a3a3', azzurro: '#3aa0ee', blu: '#2747c4', viola: '#8439c4', rosa: '#ef5fa4', marrone: '#87553a' };
@@ -14,7 +14,10 @@ export const passoDi = n => n > 6 ? 700 : 950; // ogni quanto si scopre una paro
 export const opzioni = () => ({ cat: CATEGORIE.map(c => c.id), n: 5, conto: 20 });
 export const giro = R => R.g * 100 + R.m; // numero unico di ogni lettera giocata
 export const caselle = R => attive(R.op.cat, R.let);
-export const nuovaRegia = capo => ({ e: 1, rv: 1, k: capo, g: 1, m: 0, fase: 'sala', t: 0, op: opzioni(), ord: [], seme: 0, buchi: [], let: '', tu: 0, stop: null, w: {}, es: {}, j: 0, pt: {}, via: {} });
+// Il foglio (seme, buchi) passa da una partita all'altra: si cambia solo quando sono uscite tutte le lettere.
+// lett: lettere di questa partita. let: ultima lettera uscita, anche mentre si aspetta il buco dopo.
+const VUOTO = { seme: 0, buchi: [], let: '' };
+export const nuovaRegia = (capo, vecchio = VUOTO) => ({ e: 1, rv: 1, k: capo, g: 1, m: 0, fase: 'sala', t: 0, op: opzioni(), ord: [], seme: vecchio.seme, buchi: vecchio.buchi, let: vecchio.let, lett: [], tu: 0, stop: null, w: {}, es: {}, j: 0, pt: {}, via: {} });
 
 /** Tra due regie vale quella del capo più recente, poi la più avanti. */
 export function migliore(a, b) {
@@ -35,13 +38,20 @@ export function assegna(lista, gia = []) {
 
 const avanza = (R, cambi) => ({ ...R, ...cambi, rv: R.rv + 1 });
 
+export const foglioNuovo = R => avanza(R, VUOTO);
+const foglioPronto = (R, rnd) => !R.buchi.length || R.buchi.length >= LETTERE.length ? { seme: rnd() * 2 ** 31 | 0, buchi: [] } : {};
+/** Lettere che non possono uscire anche se il foglio è nuovo: quelle di questa partita e l'ultima della partita prima. */
+export const vietate = R => R.buchi.length || !R.let ? R.lett : [...R.lett, R.let];
+/** Buco in (x, y) per la regia R: {seme, h}. Lo calcolano allo stesso modo chi buca e chi fa da capo. */
+export const prova = (R, x, y) => R.buchi.length ? { seme: R.seme, h: colpisci(posti(R.seme), R.buchi, x, y, vietate(R)) } : primoBuco(R.seme, x, y, vietate(R));
+
 /** Il capo dà il via. giocatori: stati di chi è in sala, in ordine di arrivo. */
 export function comincia(R, giocatori, ora, rnd = Math.random) {
   const ord = assegna(giocatori.slice(0, MAX));
   for (let i = ord.length - 1; i > 0; i--) { const k = rnd() * (i + 1) | 0; [ord[i], ord[k]] = [ord[k], ord[i]]; } // chi buca per primo lo decide la sorte
-  return avanza(R, { ord, m: 0, tu: 0, seme: rnd() * 2 ** 31 | 0, buchi: [], pt: Object.fromEntries(ord.map(p => [p.p, []])), fase: 'buca', t: ora, let: '', stop: null, w: {}, es: {}, j: 0, via: {} });
+  return avanza(R, { ord, m: 0, tu: 0, ...foglioPronto(R, rnd), lett: [], pt: Object.fromEntries(ord.map(p => [p.p, []])), fase: 'buca', t: ora, stop: null, w: {}, es: {}, j: 0, via: {} });
 }
-export const ricomincia = R => avanza(R, { g: R.g + 1, m: 0, fase: 'sala', ord: [], buchi: [], let: '', stop: null, w: {}, es: {}, j: 0, pt: {}, via: {} });
+export const ricomincia = R => avanza(R, { g: R.g + 1, m: 0, fase: 'sala', ord: [], lett: [], stop: null, w: {}, es: {}, j: 0, pt: {}, via: {} });
 
 function prossimo(R, da, presente) { // chi buca: il primo collegato a partire da `da`
   const n = R.ord.length; for (let i = 0; i < n; i++) if (presente(R.ord[(da + i) % n].p)) return (da + i) % n;
@@ -67,14 +77,14 @@ export function passo(R, c, salta = false) {
   const st = p => { const s = c.stato(p); return s && s.k === q ? s : null; }, presenti = R.ord.filter(p => c.presente(p.p));
 
   if (R.fase === 'buca') {
-    const P = posti(R.seme), chi = R.ord[R.tu], b = st(chi.p)?.b;
-    let h = b ? colpisci(P, R.buchi, b[0], b[1]) : null;
+    const chi = R.ord[R.tu], b = st(chi.p)?.b;
+    let { seme, h } = b ? prova(R, b[0], b[1]) : { seme: R.seme, h: null };
     if (!h || typeof h === 'string') {
       if (!c.presente(chi.p) && da > T.assente && presenti.length) return avanza(R, { tu: prossimo(R, R.tu + 1, c.presente), t: c.ora });
       if (da < T.buca) return null;
-      h = aCaso(P, R.buchi, rnd); // la matita è rimasta ferma troppo a lungo: cade da sola
+      seme = R.seme; h = aCaso(posti(seme), R.buchi, rnd, vietate(R)); // la matita è rimasta ferma troppo a lungo: cade da sola
     }
-    return avanza(R, { buchi: [...R.buchi, [h.x, h.y, h.l]], let: h.l, fase: 'mostra', t: c.ora });
+    return avanza(R, { seme, buchi: [...R.buchi, [h.x, h.y, h.l]], let: h.l, lett: [...R.lett, h.l], fase: 'mostra', t: c.ora });
   }
   if (R.fase === 'mostra') return da >= T.mostra ? avanza(R, { fase: 'scrivi', t: c.ora, stop: null }) : null;
   if (R.fase === 'scrivi') {
@@ -107,7 +117,7 @@ export function passo(R, c, salta = false) {
     if (!salta && da < T.punti) return null;
     const nuovi = assegna((c.arrivi || []).filter(s => !R.ord.some(p => p.p === s.p)).slice(0, MAX - R.ord.length), R.ord), ord = [...R.ord, ...nuovi];
     const pt = { ...R.pt }; for (const p of nuovi) pt[p.p] = Array(R.m + 1).fill(0); // chi arriva tardi parte da zero
-    const S = { ...R, ord }; return avanza(S, { m: R.m + 1, pt, tu: prossimo(S, R.tu + 1, c.presente), fase: 'buca', t: c.ora, let: '', stop: null, w: {}, es: {}, j: 0, via: {} });
+    const S = { ...R, ord }; return avanza(S, { m: R.m + 1, pt, tu: prossimo(S, R.tu + 1, c.presente), fase: 'buca', t: c.ora, ...foglioPronto(R, rnd), stop: null, w: {}, es: {}, j: 0, via: {} });
   }
   return null;
 }

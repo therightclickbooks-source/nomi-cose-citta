@@ -1,6 +1,6 @@
 // Schermate e collegamento tra i telefoni. Le regole stanno in partita.js, il controllo delle parole in parole.js.
 import { CATEGORIE, CAT, LETTERE as FOGLIO, chiave, carica, pronti, punti } from './parole.js';
-import { posti, colpisci, L, H } from './foglio.js';
+import { posti, L, H } from './foglio.js';
 import * as M from './partita.js';
 import { apriRete } from './rete.js';
 import { bollino, segno, matita, foglio, coccarda, copertina } from './disegni.js';
@@ -52,13 +52,16 @@ function apriEntra(c) { $('e-nome').value = MEM.leggi('nome') || ''; $('e-codice
 $('e-codice').oninput = e => { const v = e.target.value.toUpperCase().replace(/[^A-Z]/g, ''); if (v !== e.target.value) e.target.value = v; $('e-errore').textContent = ''; };
 $('crea').querySelector('form').onsubmit = e => {
   e.preventDefault(); const n = nomePulito($('c-nome').value); MEM.scrivi('nome', n); const S = nuovoStato(nuovoId(), n);
-  avvia({ codice: caso(5, CONSONANTI), S, R: M.nuovaRegia(S.p) });
+  avvia({ codice: caso(5, CONSONANTI), S, R: M.nuovaRegia(S.p, foglioSalvato()) });
 };
 $('entra').querySelector('form').onsubmit = e => {
   e.preventDefault(); const n = nomePulito($('e-nome').value), c = $('e-codice').value;
   if (!codiceBuono(c)) { $('e-errore').textContent = 'Il codice ha cinque lettere, senza vocali. Ricontrollalo.'; return; }
   MEM.scrivi('nome', n); avvia({ codice: c, S: nuovoStato(nuovoId(), n), R: null });
 };
+// il foglio con i suoi buchi resta sul telefono: anche in una stanza nuova le lettere già uscite non tornano prima delle altre
+const buchiBuoni = l => Array.isArray(l) && l.length <= FOGLIO.length && l.every(b => Array.isArray(b) && num(b[0]) && num(b[1]) && FOGLIO.includes(b[2])) && new Set(l.map(b => b[2])).size === l.length;
+function foglioSalvato() { const f = MEM.leggi('foglio'); return f && int(f.seme, 0, 2 ** 31) && buchiBuoni(f.buchi) && f.buchi.length && FOGLIO.includes(f.let) ? { seme: f.seme, buchi: f.buchi, let: f.let } : undefined; }
 const codiceBuono = c => c.length === 5 && [...c].every(l => CONSONANTI.includes(l));
 
 // ───────────────────────── stato condiviso ─────────────────────────
@@ -76,12 +79,14 @@ function sanaR(R) {
   const o = R.op, ord = Array.isArray(R.ord) && R.ord.length <= M.MAX && R.ord.every(p => p && eId(p.p)) ? R.ord.map(persona) : null;
   if (!ord || !o || !Array.isArray(o.cat) || o.cat.length < 3 || !o.cat.every(c => CAT[c]) || !M.SCELTE.n.includes(o.n) || !M.SCELTE.conto.includes(o.conto)) return null;
   if (R.fase !== 'sala' && (!ord.length || R.tu >= ord.length)) return null;
-  if (!Array.isArray(R.buchi) || R.buchi.length > 10 || !R.buchi.every(b => Array.isArray(b) && num(b[0]) && num(b[1]) && FOGLIO.includes(b[2]))) return null;
+  if (!buchiBuoni(R.buchi)) return null;
+  if (!R.lett) R = { ...R, lett: R.buchi.map(b => b[2]).slice(-10) }; // partita salvata dalla prima versione
+  if (!Array.isArray(R.lett) || R.lett.length > 10 || !R.lett.every(l => FOGLIO.includes(l))) return null;
   const cat = CATEGORIE.map(c => c.id).filter(c => o.cat.includes(c)), let_ = FOGLIO.includes(R.let) ? R.let : '', w = {}, es = {}, pt = {}, via = {};
   if (!let_ && !['sala', 'buca'].includes(R.fase)) return null;
   for (const p of ord) { pt[p.p] = Array.isArray(R.pt?.[p.p]) ? R.pt[p.p].filter(x => int(x, 0, 80)).slice(0, 10) : []; if (Array.isArray(R.w?.[p.p])) w[p.p] = R.w[p.p].slice(0, 8).map(x => pulisci(x, 28)); if (int(R.via?.[p.p], 1)) via[p.p] = R.via[p.p]; }
   for (const c of cat) if (Array.isArray(R.es?.[c]) && R.es[c].length === ord.length) es[c] = R.es[c].map(v => ({ e: v?.e ? 1 : 0, k: pulisci(v?.k, 40), q: pulisci(v?.q, 90), f: pulisci(v?.f, 40), r: v?.r ? 1 : 0, b: v?.b ? 1 : 0, s: v?.s ? 1 : 0 }));
-  const S = { e: R.e, rv: R.rv, k: R.k, g: R.g, m: R.m, fase: R.fase, t: R.t, op: { cat, n: o.n, conto: o.conto }, ord, seme: R.seme, buchi: R.buchi.map(b => [b[0], b[1], b[2]]), let: let_, tu: R.tu, stop: eId(R.stop) ? R.stop : null, w, es, j: R.j, pt, via };
+  const S = { e: R.e, rv: R.rv, k: R.k, g: R.g, m: R.m, fase: R.fase, t: R.t, op: { cat, n: o.n, conto: o.conto }, ord, seme: R.seme, buchi: R.buchi.map(b => [b[0], b[1], b[2]]), let: let_, lett: [...R.lett], tu: R.tu, stop: eId(R.stop) ? R.stop : null, w, es, j: R.j, pt, via };
   return R.fase === 'scopri' && (R.j >= M.caselle(S).length || M.caselle(S).some(c => !es[c])) ? null : S;
 }
 function sano(o) {
@@ -125,7 +130,7 @@ async function avvia({ codice, S, R }) {
   } catch (e) { console.error(e); if (G === g) { G = null; vai('casa'); avviso('Collegamento non riuscito. Riprova.'); } }
 }
 function pubblica() { if (!G) return; const S = G.S; S.r++; S.o = Date.now(); S.R = capo() ? G.R : null; G.rete?.pubblica(structuredClone(S)); salva(); }
-function salva() { const d = { codice: G.codice, S: G.S, R: G.R, t: Date.now() }; MEM.scrivi('partita', d); MEM.scrivi('partita', d, 'sessionStorage'); }
+function salva() { if (G.R && (capo() || G.R.buchi.length)) MEM.scrivi('foglio', { seme: G.R.seme, buchi: G.R.buchi, let: G.R.let }); const d = { codice: G.codice, S: G.S, R: G.R, t: Date.now() }; MEM.scrivi('partita', d); MEM.scrivi('partita', d, 'sessionStorage'); }
 function dimentica() { for (const d of ['localStorage', 'sessionStorage']) { MEM.scrivi('partita', null, d); MEM.scrivi('bozza', null, d); } }
 
 // ───────────────────────── avanzamento ─────────────────────────
@@ -201,6 +206,11 @@ function disegnaSala() {
   $('s-via').hidden = !mia; $('s-via').parentNode.classList.toggle('due', mia); $('s-regole').hidden = !R;
   if (mia) { const p = pronti(); $('s-via').disabled = !p; $('s-via').textContent = !p ? 'Carico l\'elenco delle parole…' : l.length < 2 ? 'Provo da solo' : 'Si comincia'; }
   if (R && nuovo('op', [R.op, mia])) disegnaRegole(R.op, mia);
+  if (R && nuovo('foglioS', [R.buchi, mia])) {
+    const u = R.buchi.map(b => b[2]), restano = FOGLIO.length - u.length;
+    $('o-foglio').textContent = !u.length ? `Foglio intero: ${FOGLIO.length} lettere, nessuna torna prima che siano uscite tutte.` : !restano ? 'Sono uscite tutte: si riparte con un foglio nuovo.' : `Già uscite: ${u.join(', ')}. ${restano === 1 ? 'Ne resta 1' : `Ne restano ${restano}`}, poi si ricomincia.`;
+    $('o-nuovo').hidden = !mia || !u.length;
+  }
 }
 function disegnaRegole(o, mia) {
   $('s-riassunto').textContent = `Regole: ${o.n} lettere, ${o.conto} secondi dopo lo STOP, ${o.cat.length} categorie`;
@@ -210,6 +220,7 @@ function disegnaRegole(o, mia) {
   $('o-cat').replaceChildren(...CATEGORIE.map(c => { const b = el('button', '', c.nome), si = o.cat.includes(c.id); b.type = 'button'; b.setAttribute('aria-pressed', si); b.onclick = () => { const cat = CATEGORIE.map(x => x.id).filter(x => x === c.id ? !si : o.cat.includes(x)); if (cat.length < 3) return avviso('Servono almeno tre categorie'); cambia({ cat }); }; return b; }));
 }
 for (const d of ['s-regole', 's-altro']) $(d).ontoggle = () => { if ($(d).open) $(d).scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+$('o-nuovo').onclick = () => { if (!capo() || G.R.fase !== 'sala') return; G.R = M.foglioNuovo(G.R); suona('foglio'); pubblica(); disegnaSala(); };
 $('s-via').onclick = () => { if (!capo() || !pronti()) return; G.R = M.comincia(G.R, inSala().map(statoDi), Date.now()); aggiorna(); pubblica(); };
 $('s-copia').onclick = async () => { try { await navigator.clipboard.writeText(linkStanza()); avviso('Link copiato'); } catch { avviso(linkStanza()); } };
 $('s-invia').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent('Giochiamo a Nomi, cose, città? Apri il link ed entri nella stanza: ' + linkStanza()), '_blank', 'noopener');
@@ -235,9 +246,9 @@ scena.onpointermove = e => { if (toccaAMe() && (presa || e.pointerType === 'mous
 scena.onpointercancel = () => { presa = false; };
 scena.onpointerup = e => {
   if (!presa) return; presa = false; if (!toccaAMe()) return;
-  const [x, y] = suFoglio(e), h = colpisci(posti(G.R.seme), G.R.buchi, L - x, y);
+  const [x, y] = suFoglio(e), { h } = M.prova(G.R, L - x, y);
   if (h === 'fuori') { suona('no'); return avviso('Fuori dal foglio: riprova'); }
-  if (h === 'gia') { suona('no'); vibra(30); return avviso('Lì c\'è già un buco: spostati un po\''); }
+  if (h === 'gia') { suona('no'); vibra(30); return avviso(G.R.buchi.length ? 'Quella lettera è già uscita: spostati un po\'' : 'Riprova'); }
   G.S.b = [h.x, h.y]; G.bucato = true; pungi([h.x, h.y, h.l]); pubblica(); aggiorna();
 };
 function pungi(b) { // la matita scende e la carta si strappa
@@ -251,9 +262,9 @@ function disegnaBuca() {
   scena.classList.toggle('mia', mio && !mostra);
   if (nuovo('foglio', [M.giro(R), R.fase, R.seme])) {
     const g = G, q = M.giro(R);
-    if (!mostra) { carta.classList.remove('girato'); mat.classList.remove('giu', 'via'); carta.innerHTML = foglio(false, P, R.buchi) + foglio(true, P, R.buchi); requestAnimationFrame(() => posaMatita(165, 200)); if (mio) { suona('arriva'); vibra([40, 60, 40]); } }
+    if (!mostra) { carta.classList.remove('girato'); mat.classList.remove('giu', 'via'); carta.innerHTML = foglio(false, P, R.buchi) + foglio(true, P, R.buchi, '', M.vietate(R)); requestAnimationFrame(() => posaMatita(165, 200)); if (mio) { suona('arriva'); vibra([40, 60, 40]); } }
     else {
-      const b = R.buchi.at(-1), gira = () => { if (G !== g || M.giro(g.R) !== q || g.R.fase !== 'mostra') return; carta.innerHTML = foglio(false, P, g.R.buchi) + foglio(true, P, g.R.buchi, R.let); mat.classList.add('via'); suona('foglio'); requestAnimationFrame(() => carta.classList.add('girato')); setTimeout(() => G === g && suona('lettera'), 800); };
+      const b = R.buchi.at(-1), gira = () => { if (G !== g || M.giro(g.R) !== q || g.R.fase !== 'mostra') return; carta.innerHTML = foglio(false, P, g.R.buchi) + foglio(true, P, g.R.buchi, R.let, R.lett); mat.classList.add('via'); suona('foglio'); requestAnimationFrame(() => carta.classList.add('girato')); setTimeout(() => G === g && suona('lettera'), 800); };
       if (!G.bucato) pungi(b); setTimeout(gira, G.bucato ? 250 : 750);
     }
   }
@@ -264,7 +275,7 @@ function disegnaBuca() {
   const scoperta = mostra && dt > 1700; $('b-lettera').hidden = !scoperta;
   if (scoperta) { $('b-lettera').firstChild.textContent = R.let; $('b-lettera').lastChild.textContent = `Pronti con le dita: si parte tra ${Math.max(1, Math.ceil((M.T.mostra - dt) / 1000))}`; }
   const prima = R.buchi.slice(0, mostra ? -1 : undefined); $('b-uscite').hidden = scoperta;
-  if (nuovo('uscite', [prima, R.m, mio && !mostra])) $('b-uscite').replaceChildren(...(mio && !mostra ? [el('p', '', 'Trascina la matita dove vuoi e alza il dito per bucare.')] : []), el('span', '', `Lettera ${R.m + 1} di ${R.op.n}${prima.length ? '. Già uscite:' : ''}`), ...prima.map(b => el('i', '', b[2])));
+  if (nuovo('uscite', [prima, R.m, R.let, mio && !mostra])) { $('b-uscite').classList.toggle('tante', prima.length > 7); $('b-uscite').replaceChildren(...(mio && !mostra ? [el('p', '', 'Trascina la matita dove vuoi e alza il dito per bucare.')] : []), el('span', '', `Lettera ${R.m + 1} di ${R.op.n}${prima.length ? '. Già uscite:' : R.let && !mostra ? '. Foglio nuovo: sono uscite tutte!' : ''}`), ...prima.map(b => el('i', '', b[2]))); }
 }
 
 // ───────────────────────── si scrive ─────────────────────────
@@ -349,8 +360,8 @@ function disegnaPunti() {
     const primi = l.filter(p => p.t === l[0].t);
     $('p-titolo').textContent = fine ? 'Partita finita' : `Dopo la ${R.let}`; $('p-vince').innerHTML = fine ? primi.slice(0, 1).map(coccarda).join('') : '';
     if (fine) $('p-vince').append(el('span', '', l.length === 1 ? `${l[0].t} punti!` : primi.length > 1 ? `Vincono ${elenco(primi.map(p => p.n))}!` : primi[0].p === io() ? 'Hai vinto tu!' : `Vince ${primi[0].n}!`));
-    document.querySelector('.pagella .lode').hidden = !fine; document.querySelector('.pagella table').classList.toggle('lunga', R.buchi.length > 5);
-    const tr = el('tr'); tr.append(el('th'), ...R.buchi.map(b => el('th', '', b[2])), el('th')); $('p-testa').replaceChildren(tr);
+    document.querySelector('.pagella .lode').hidden = !fine; document.querySelector('.pagella table').classList.toggle('lunga', R.lett.length > 5);
+    const tr = el('tr'); tr.append(el('th'), ...R.lett.map(l => el('th', '', l)), el('th')); $('p-testa').replaceChildren(tr);
     $('p-righe').replaceChildren(...l.map(p => { const r = el('tr', (p.p === io() ? 'me ' : '') + (presente(p.p) ? '' : 'via')), td = el('td'), s = el('span'); s.innerHTML = bollino(p); s.append(p.n); td.append(s); r.append(td, ...R.pt[p.p].map(x => el('td', '', x)), el('td', '', p.t)); return r; }));
     if (G.suonato !== M.giro(R) + R.fase) { G.suonato = M.giro(R) + R.fase; suona(fine ? 'vince' : 'lettera'); if (fine) vibra([60, 60, 60, 60, 200]); }
   }

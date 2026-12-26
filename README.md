@@ -7,7 +7,7 @@ Il gioco di sempre, da 2 a 10 giocatori, ognuno dal proprio telefono anche a dis
 ## Come si gioca
 
 1. Uno crea la partita e manda il link su WhatsApp. Ognuno sceglie nome, colore e simbolo.
-2. A turno si buca con la matita il foglio girato: la lettera colpita è quella del giro. I buchi restano e nessuna lettera esce due volte.
+2. A turno si buca con la matita il foglio girato: la lettera colpita è quella del giro. I buchi restano: nessuna lettera torna prima che siano uscite tutte e 19, nemmeno nelle partite dopo. Poi si riparte con un foglio nuovo.
 3. Si riempiono le caselle: nomi, cognomi, città, animali, cose, mestieri, colori, frutta e verdura.
 4. Chi finisce preme STOP e gli altri hanno 20 secondi. Se nessuno finisce, il conto parte dopo 3 minuti.
 5. Le parole si scoprono una persona alla volta, una categoria alla volta.

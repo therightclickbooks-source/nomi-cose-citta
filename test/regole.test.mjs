@@ -52,7 +52,7 @@ function tavolo(nomi, op = {}) {
   let R = M.nuovaRegia(nomi[0]); R.op = { ...R.op, ...op };
   const c = { get ora() { return ora; }, stato: p => S.get(p), presente: p => !via.has(p), arrivi: [], rnd: Math.random };
   const t = { get R() { return R; }, S, via, c, get ora() { return ora; },
-    via_() { R = M.comincia(R, [...S.values()], ora); }, fai(p, o) { Object.assign(S.get(p), S.get(p).k === M.giro(R) ? {} : { k: M.giro(R), b: null, st: 0, w: null, vo: [], via: 0 }, o); },
+    ancora() { R = M.comincia(M.ricomincia(R), [...S.values()], ora); }, via_() { R = M.comincia(R, [...S.values()], ora); }, fai(p, o) { Object.assign(S.get(p), S.get(p).k === M.giro(R) ? {} : { k: M.giro(R), b: null, st: 0, w: null, vo: [], via: 0 }, o); },
     corri(ms) { for (const f = ora + ms; ora < f; ora += 250) for (let n; (n = M.passo(R, c));) R = n; }, salta() { R = M.passo(R, c, true) || R; }, fino(f, max = 400000) { for (const l = ora + max; R.fase !== f && ora < l;) t.corri(250); assert.equal(R.fase, f); } };
   t.via_(); return t;
 }
@@ -73,6 +73,26 @@ test('partita: stop, conto di 20 secondi, verdetti, salvataggio e punti', () => 
 test('nessuno finisce: dopo 3 minuti parte il conto; nessuno buca: la matita cade da sola', () => {
   const t = tavolo(['a', 'b'], { n: 3 }); t.fino('mostra'); assert.ok(t.ora > 45000); t.fino('scrivi'); const da = t.ora; t.fino('conto'); assert.ok(t.ora - da >= 180000 && t.ora - da < 181000); assert.equal(t.R.stop, null);
   t.fino('fine', 2e6); assert.equal(t.R.buchi.length, 3); assert.equal(new Set(t.R.buchi.map(b => b[2])).size, 3);
+});
+test('le lettere non si ripetono finché non sono uscite tutte, anche tra una partita e l\'altra', () => {
+  for (const [n, partite] of [[3, 20], [5, 12], [10, 8]]) {
+    const t = tavolo(['a', 'b'], { n }), tutte = [];
+    for (let g = 0; g < partite; g++) {
+      for (let m = 0; m < n; m++) {
+        assert.equal(t.R.fase, 'buca'); const x = 10 + Math.random() * 280, y = 10 + Math.random() * 360; // chi buca punta a caso, anche dove non si può
+        t.fai(t.R.ord[t.R.tu].p, { b: [x, y] }); t.fino('mostra'); tutte.push(t.R.let); assert.equal(t.R.buchi.at(-1)[2], t.R.let);
+        const P = posti(t.R.seme).find(p => p.l === t.R.let), b = t.R.buchi.at(-1); assert.ok(Math.hypot(P.x - b[0], P.y - b[1]) < 16, 'il buco è sulla lettera');
+        t.fino('scrivi'); for (const p of 'ab') t.fai(p, { w: [], st: 1 }); t.fino('scopri'); while (t.R.fase === 'scopri') t.salta(); if (t.R.fase === 'punti') { t.salta(); }
+      }
+      assert.equal(t.R.fase, 'fine'); assert.equal(new Set(t.R.lett).size, n, 'diverse dentro la partita'); assert.deepEqual(t.R.lett, tutte.slice(-n)); t.ancora();
+    }
+    for (let i = 0; i + 19 <= tutte.length; i += 19) assert.equal(new Set(tutte.slice(i, i + 19)).size, 19, `giro ${i / 19 + 1}: ${tutte.slice(i, i + 19)}`);
+    for (let i = 1; i < tutte.length; i++) assert.notEqual(tutte[i], tutte[i - 1], 'mai due volte di fila');
+  }
+});
+test('foglio nuovo a richiesta e foglio ripreso in un\'altra stanza', () => {
+  const t = tavolo(['a'], { n: 3 }); t.fino('mostra'); const { seme, buchi } = t.R, R = M.nuovaRegia('z', { seme, buchi, let: t.R.let });
+  const p = M.comincia(R, [{ p: 'z', n: 'z', c: 'blu', s: 'luna' }], 0); assert.equal(p.seme, seme); assert.deepEqual(p.buchi, buchi); assert.deepEqual(p.lett, []); assert.equal(M.foglioNuovo(R).buchi.length, 0);
 });
 test('chi sparisce non blocca nessuno, chi arriva tardi entra alla lettera dopo', () => {
   const t = tavolo(['a', 'b', 'c'], { n: 3 }); const chi = t.R.ord[0].p; t.via.add(chi); t.corri(5000); assert.notEqual(t.R.ord[t.R.tu].p, chi);

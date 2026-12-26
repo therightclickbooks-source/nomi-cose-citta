@@ -51,9 +51,9 @@ function buco(x, y, seme, uscita) {
   return (uscita ? '' : `<path d="${tondo(1.55, .5, .5)}" fill="#dbe4ec"/><path d="${tondo(1.3, .8, 1)}" fill="#c6d3de"/>`) + crepe + `<path d="${tondo(1.08, 0, 0)}" fill="#1d493d"/><path d="${tondo(.86, 1.3, 2)}" fill="#4f9a82"/>` + lembi.map(l => l[0]).join('') + lembi.map(l => l[1]).join('');
 }
 
-/** davanti: faccia con le lettere. P: posizioni. buchi: [[x, y, lettera]]. cerchiata: lettera appena uscita. */
-export function foglio(davanti, P, buchi, cerchiata) {
-  const id = davanti ? 'qa' : 'qb', x = v => davanti ? v : L - v, usc = new Set(buchi.map(b => b[2])), c = P.find(p => p.l === cerchiata);
+/** davanti: faccia con le lettere. P: posizioni. buchi: [[x, y, lettera]]. cerchiata: lettera appena uscita. spente: già uscite in questa partita, su un foglio prima. */
+export function foglio(davanti, P, buchi, cerchiata, spente = []) {
+  const id = davanti ? 'qa' : 'qb', x = v => davanti ? v : L - v, usc = new Set([...buchi.map(b => b[2]), ...spente]), c = P.find(p => p.l === cerchiata);
   const lettere = !davanti ? '' : P.map(p => `<text x="${F(p.x)}" y="${F(p.y + 15)}" transform="rotate(${F(p.g)} ${F(p.x)} ${F(p.y)})" fill="${usc.has(p.l) && p.l !== cerchiata ? '#9fb0c4' : '#1f3fae'}">${p.l}</text>`).join('');
   const cerchio = davanti && c ? `<path class="cerchio" pathLength="1" d="M${F(c.x - 26)} ${F(c.y + 4)}c-3-24 18-34 33-29 20 6 24 30 10 44-15 14-41 9-44-10-2-14 8-26 20-29" fill="none" stroke="#d8262c" stroke-width="4" stroke-linecap="round"/>` : '';
   const orecchia = davanti ? '<path d="M0 352V380H28z" fill="var(--banco)"/><path d="M0 352L28 380 24 356z" fill="#d7e2ea"/>' : '<path d="M300 352V380H272z" fill="var(--banco)"/><path d="M300 352L272 380 276 356z" fill="#d7e2ea"/>';
