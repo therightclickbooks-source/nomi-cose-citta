@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Nomi, cose, città</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="description" content="Nomi, cose, città da 2 a 10 giocatori, ognuno dal proprio telefono: si buca il foglio, esce la lettera, si scrive.">
+<meta name="theme-color" content="#86c6b0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nomi, cose, città: giochiamo?">
+<meta property="og:description" content="Apri il link, scegli colore e simbolo, buca il foglio. Niente da installare.">
+<meta property="og:image" content="https://therightclickbooks-source.github.io/nomi-cose-citta/img/anteprima.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icona-192.png">
+<link rel="apple-touch-icon" href="img/icona-192.png">
+<link rel="preload" href="fonts/corsivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+
+<section id="casa" class="schermo attivo">
+  <h1 class="nascosto">Nomi, cose, città</h1>
+  <svg id="quaderno" viewBox="0 0 370 480" aria-hidden="true"></svg>
+  <div class="azioni"><button id="riprendi" class="bt b" hidden></button><button id="v-crea" class="bt r">Crea una partita</button><button id="v-entra" class="bt b">Entra con il codice</button></div>
+</section>
+
+<section id="crea" class="schermo modulo">
+  <header><button class="tondo indietro" aria-label="Indietro"></button><h2>Nuova partita</h2></header>
+  <form><label for="c-nome">Come ti chiami?</label><input id="c-nome" maxlength="12" autocomplete="given-name" autocapitalize="words" required>
+    <p class="piccolo">Colore, simbolo e regole li scegli nella stanza.</p><button class="bt r">Apri la stanza</button></form>
+</section>
+
+<section id="entra" class="schermo modulo">
+  <header><button class="tondo indietro" aria-label="Indietro"></button><h2>Entra nella stanza</h2></header>
+  <form><label for="e-codice">Codice della stanza</label><input id="e-codice" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+    <label for="e-nome">Come ti chiami?</label><input id="e-nome" maxlength="12" autocomplete="given-name" autocapitalize="words" required>
+    <p id="e-errore" class="errore" role="alert"></p><button class="bt r">Entra</button></form>
+</section>
+
+<section id="sala" class="schermo">
+  <header><button class="tondo indietro" aria-label="Esci dalla stanza"></button><div class="codice"><small>Codice stanza</small><b id="s-codice"></b></div><span id="s-quanti"></span></header>
+  <div class="corpo">
+    <div class="io"><div class="nome"><span id="s-mio"></span><b id="s-nome"></b></div><div id="s-colori" role="group" aria-label="Il tuo colore"></div><div id="s-segni" role="group" aria-label="Il tuo simbolo"></div></div>
+    <ul id="s-lista"></ul>
+    <p id="s-linea" class="piccolo" role="status"></p>
+    <details id="s-regole"><summary id="s-riassunto"></summary><div class="regole">
+      <fieldset><legend>Lettere da giocare</legend><div class="scelta" id="o-n"></div></fieldset>
+      <fieldset><legend>Secondi dopo lo STOP</legend><div class="scelta" id="o-conto"></div></fieldset>
+      <fieldset><legend>Categorie (almeno tre)</legend><div class="gettoni" id="o-cat"></div></fieldset></div></details>
+    <details id="s-altro"><summary>QR e link da copiare</summary><div id="s-qr"></div><button id="s-copia" class="bt b">Copia il link</button></details>
+  </div>
+  <div class="fondo"><button id="s-invia" class="bt w">Invita su WhatsApp</button><button id="s-via" class="bt r" hidden>Si comincia</button></div>
+</section>
+
+<section id="attesa" class="schermo"><header><button class="tondo indietro" aria-label="Esci"></button><h2>La partita è già cominciata</h2></header><div class="corpo"><p id="a-testo"></p><ul id="a-lista"></ul></div></section>
+
+<section id="buca" class="schermo">
+  <header><span id="b-chi"></span><h2 id="b-titolo" aria-live="polite"></h2><button class="tondo audio"></button><button class="tondo esci" aria-label="Esci dalla partita"></button></header>
+  <div id="scena"><div id="foglio"></div><div id="matita"></div></div>
+  <div class="sotto"><div id="b-lettera" hidden><b></b><span></span></div><div id="b-uscite"></div></div>
+</section>
+
+<section id="scrivi" class="schermo">
+  <div id="w-testa"><span id="w-lettera"></span><div id="w-chi"></div><b id="w-tempo" role="timer"></b><button id="w-stop"><b>STOP</b><span></span></button><div id="w-tacche"></div></div>
+  <div id="w-altri"></div>
+  <form id="w-righe" autocomplete="off"></form>
+</section>
+
+<section id="scopri" class="schermo">
+  <header><h2 id="r-cat"></h2><span id="r-dove"></span><button class="tondo audio"></button><button class="tondo esci" aria-label="Esci dalla partita"></button></header>
+  <ol id="r-lista"></ol>
+  <div class="fondo"><p id="r-nota" class="piccolo"></p><div id="r-barra"><i></i></div><button id="r-avanti" class="bt b">Avanti</button></div>
+</section>
+
+<section id="punti" class="schermo">
+  <header><h2 id="p-titolo"></h2><button class="tondo audio"></button><button class="tondo esci" aria-label="Esci dalla partita"></button></header>
+  <div class="corpo"><div id="p-vince"></div><div class="pagella"><h3>Pagella</h3><span class="lode" hidden>10 e lode</span><table><thead id="p-testa"></thead><tbody id="p-righe"></tbody></table></div><p id="p-nota" class="piccolo"></p></div>
+  <div class="fondo"><div id="p-barra"><i></i></div><button id="p-avanti" class="bt r"></button><button id="p-esci" class="bt b" hidden>Esci dalla stanza</button></div>
+</section>
+
+<dialog id="chiudi"><h2>Vuoi uscire?</h2><p>Gli altri continuano senza di te.</p><button id="x-no" class="bt r">Resto</button><button id="x-si" class="bt b">Esco</button></dialog>
+<div id="avviso" role="status"></div>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

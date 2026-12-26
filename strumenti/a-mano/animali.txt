@@ -1,0 +1,22 @@
+acciuga, agnello, airone, albatro, albatros, alce, alligatore, allodola, alpaca, anaconda, anatra, anatroccolo, anguilla, antilope, ape, aquila, ara, aragosta, aringa, armadillo, asino, aspide, astice, avvoltoio, axolotl
+babbuino, bacherozzo, baco, balena, balenottera, barbagianni, barboncino, barracuda, bassotto, beccaccia, beccaccino, beluga, bestia, bisonte, biscia, boa, bradipo, branzino, bruco, bue, bufalo, bufala, buldog, bulldog, bassethound, boxer, beagle
+cagnolino, cagna, calabrone, calamaro, camaleonte, cammello, camoscio, canarino, cane, canguro, capibara, capodoglio, capra, capretto, capriolo, cardellino, caribù, carpa, castoro, cavalla, cavalletta, cavallo, cavalluccio marino, cernia, cerbiatto, cervo, chihuahua, cicala, cicogna, cigno, cimice, cincia, cinciallegra, cinghiale, civetta, coala, cobra, coccinella, coccodrillo, colibrì, colomba, colombo, condor, coniglio, corallo, cormorano, cornacchia, corvo, cozza, criceto, cucciolo, cuculo, cinghialotto, coyote, carlino
+daino, delfino, diavolo della tasmania, dingo, dinosauro, donnola, dromedario, drago di komodo, dalmata, dobermann, dugongo
+elefante, emù, ermellino, echidna, eider
+fagiano, falco, falcone, falena, faraona, farfalla, fenicottero, foca, focena, formica, formichiere, fringuello, furetto, falchetto
+gabbiano, gallina, gallo, gambero, gamberetto, gatto, gatta, gattino, gattopardo, gazza, gazzella, geco, ghepardo, ghiro, giaguaro, giraffa, girino, gnu, gorilla, granchio, grifone, grillo, gru, gufo, guanaco, gibbone, ghiozzo
+iena, iguana, ippopotamo, istrice, ibis, insetto, impala
+labrador, lama, lampreda, larva, lemure, leone, leonessa, leopardo, lepre, leprotto, levriero, libellula, lince, lombrico, lontra, lucciola, lucertola, luccio, lumaca, lupo, lupa, luì
+macaco, maggiolino, maiale, maialino, mammut, manta, mandrillo, mangusta, mantide, marmotta, martora, martin pescatore, mastino, medusa, merlo, merluzzo, micio, millepiedi, montone, moffetta, mosca, moscerino, mucca, mulo, murena, muflone, maggiolino, moscone, maltese, merlano
+nandù, narvalo, nasello, nibbio, nutria, nitticora, naja, nasica
+oca, opossum, orata, orango, oranghi, orangotango, orca, ornitorinco, orso, orsa, orsetto, ostrica, otaria, ocelot, orbettino, okapi, onagro, occhiata
+paguro, panda, pantera, papera, papero, pappagallo, passero, passerotto, pavone, pecora, pecorella, pellicano, pesce, pesce palla, pesce spada, pesce rosso, pesce pagliaccio, pescecane, pettirosso, picchio, piccione, pidocchio, pinguino, piovra, pipistrello, piranha, pitone, platessa, polipo, polpo, pony, porcellino d'india, porcellino, porco, porcospino, procione, puma, pulce, pulcino, puledro, puzzola, pastore tedesco, pastore maremmano, pulcinella di mare, pterodattilo
+quaglia, quokka, quetzal, quagga
+ragno, rana, ranocchio, raganella, ramarro, ratto, razza, renna, riccio, riccio di mare, rinoceronte, rombo, rondine, rospo, rottweiler, roditore, rondone, ricciola
+salamandra, salmone, sanguisuga, sarago, sardina, sarda, scarabeo, scarafaggio, scimmia, scimpanzé, sciacallo, scoiattolo, scorpione, seppia, serpente, sogliola, squalo, stambecco, stella marina, storione, struzzo, suricato, suino, surmolotto, spigola, setter, somaro, siamese, stella di mare
+tacchino, talpa, tapiro, tarantola, tarlo, tartaruga, tasso, termite, testuggine, tigre, tonno, topo, topolino, tordo, toro, torello, tortora, totano, tricheco, triglia, triceratopo, trota, tucano, tirannosauro, tafano, terranova, topo ragno
+uccello, unicorno, upupa, usignolo, uistitì, urogallo, uria
+vacca, varano, verme, verdone, vespa, vipera, visone, vitello, volpe, vongola, volpino, velociraptor, vombato, vermiciattolo
+wombat, yak, yorkshire, koala, jaguaro, husky, hamster, kiwi, krill
+zanzara, zebra, zecca, zibellino, zebù, zigolo, zanzara tigre
+pitbull, pinscher, jack russell, golden retriever, cocker, maltipoo, akita, chow chow, bulldog francese, border collie, collie, lupo mannaro, drago, tigrotto, elefantino, pesciolino, uccellino, coniglietto, topo di campagna, orso bruno, orso polare, orso panda, ragnetto, vedova nera, istrice, iguanodonte, insetto stecco, ittiosauro, urside, usignuolo, oritteropo, orice, ombrina, nibbio, narvalo, nottola, nitticora, dodo, diplodoco, dugongo, dragone, dinosauro, effimera, emu, elefante marino, eterocefalo, foca monaca, facocero, folaga, fennec, lumacone, zorilla, zanzarone, unau

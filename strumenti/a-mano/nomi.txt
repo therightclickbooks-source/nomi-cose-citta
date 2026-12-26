@@ -1,0 +1,19 @@
+Aurora, Alice, Anna, Alessandro, Alessandra, Andrea, Antonio, Antonella, Angela, Arianna, Asia, Ambra, Alma, Ada, Adele, Agata, Agnese, Aldo, Alfredo, Alfonso, Alberto, Achille, Amedeo, Azzurra, Aria, Ascanio, Ali, Aisha, Amir, Aprile, Ariel
+Beatrice, Bianca, Bruno, Benedetta, Bartolomeo, Barbara, Biagio, Brigida, Brando, Brian, Brenda, Beppe
+Camilla, Carlo, Carla, Carmine, Carmela, Caterina, Cecilia, Chiara, Cristian, Christian, Ciro, Claudia, Claudio, Concetta, Cosimo, Corrado, Chloe, Cloe, Clara, Clemente, Celeste, Carolina, Catello, Clarissa
+Dario, Davide, Daniele, Daniela, Debora, Diego, Domenico, Donatella, Dalila, Dalia, Desirée, Denis, Denise, Diana, Dino, Dylan, Damiano, Diletta
+Edoardo, Elena, Eleonora, Elisa, Emma, Emanuele, Enrico, Enzo, Erica, Ettore, Eva, Evita, Elia, Elvira, Ernesto, Eugenio, Eugenia, Ester, Emilio, Emily, Elettra, Ezio, Edda
+Fabio, Fabiana, Federico, Federica, Felice, Filippo, Flavia, Francesco, Francesca, Fatima, Fulvio, Furio, Flora, Fiorella, Fernando, Ferdinando, Fausto, Febe, Felicita
+Gabriele, Gabriella, Gaia, Gennaro, Giacomo, Giada, Gianluca, Gianni, Ginevra, Ginestra, Giorgia, Giorgio, Giovanni, Giovanna, Giulia, Giulio, Giuseppe, Giuseppina, Gloria, Greta, Guido, Gerardo, Gaetano, Gigi, Gino, Gina, Gioele, Gemma, Grazia, Gianmarco, Gioia, Gelsomina, Gelsomino, Giglio, Genoveffa
+Ilaria, Irene, Isabella, Ivan, Ida, Iris, Iolanda, Ignazio, Italo, Ivo, Igor, Imma, Immacolata, Ines, Isa, India, Ismaele, Isacco, Iacopo, Ivana, Ilenia, Ira
+Laura, Lara, Leonardo, Lorenzo, Luca, Lucia, Luigi, Luisa, Ludovica, Luna, Letizia, Lidia, Liliana, Livia, Livio, Lino, Lina, Loredana, Lorena, Loris, Luciano, Lia, Leo, Linda, Lisa
+Marco, Maria, Mario, Marta, Martina, Matteo, Mattia, Massimo, Michele, Michela, Mirko, Monica, Margherita, Marianna, Maurizio, Mauro, Melissa, Mia, Micaela, Michelle, Milena, Mirella, Miriam, Morena, Manuel, Manuela, Marcello, Matilde, Medea, Mafalda, Marika, Maya, Magnolia
+Nicola, Nicole, Nadia, Natalia, Natale, Noemi, Nunzia, Nunzio, Nello, Nino, Nina, Noah, Nives, Norma, Nora, Nathan, Nicoletta, Niccolò, Nausica, Nazario
+Olga, Olivia, Oscar, Ornella, Orazio, Orlando, Omar, Ottavia, Ottavio, Oreste, Onofrio, Oriana, Osvaldo, Ofelia, Ombretta, Ortensia, Otello, Oliviero, Orsola, Orsa, Ondina
+Paola, Paolo, Pasquale, Patrizia, Patrizio, Pietro, Pina, Piero, Pierluigi, Priscilla, Pamela, Penelope, Pio, Pia, Pino, Primo, Perla, Petra, Primula, Peppe, Peppino
+Raffaele, Raffaella, Riccardo, Rita, Roberto, Roberta, Rocco, Romeo, Rosa, Rosario, Rosaria, Rossella, Ruggero, Rebecca, Regina, Renato, Renata, Romina, Rosanna, Rachele, Ramona, Rodolfo, Romano, Romolo, Remo, Rudy, Rosita, Rosalba, Raimondo, Ryan
+Sara, Salvatore, Samuele, Samuel, Sandra, Sandro, Santo, Santa, Serena, Sergio, Silvia, Silvio, Simona, Simone, Sofia, Sonia, Stefania, Stefano, Susanna, Sabrina, Sabina, Sebastiano, Selene, Severino, Severa, Sharon, Samantha, Saverio, Silvana, Stella, Selvaggia, Sveva, Swami
+Teresa, Tommaso, Tiziana, Tiziano, Tania, Tamara, Tina, Tito, Tobia, Tatiana, Thomas, Tullio, Tecla, Teodoro, Timoteo, Tea, Tosca, Tonino, Totò, Toni, Tony
+Ugo, Umberto, Ursula, Ubaldo, Ulisse, Urbano, Ultimo, Uberto, Ulderico, Uma, Urania
+Valentina, Valentino, Valeria, Valerio, Vanessa, Vera, Veronica, Vincenzo, Vincenza, Viola, Virginia, Vittoria, Vittorio, Viviana, Vito, Vita, Violante, Virgilio, Vladimiro, Venere, Vasco, Vitale
+Zaira, Zoe, Zeno, Zaccaria, Zelda, Zita, Zara, Zelinda, Zina, Zazà, Zeudi, Zoro

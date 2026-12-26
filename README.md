@@ -1,0 +1,48 @@
+# Nomi, cose, città
+
+Il gioco di sempre, da 2 a 10 giocatori, ognuno dal proprio telefono anche a distanza. Si apre un link, niente da installare.
+
+**Gioca:** https://therightclickbooks-source.github.io/nomi-cose-citta/
+
+## Come si gioca
+
+1. Uno crea la partita e manda il link su WhatsApp. Ognuno sceglie nome, colore e simbolo.
+2. A turno si buca con la matita il foglio girato: la lettera colpita è quella del giro. I buchi restano e nessuna lettera esce due volte.
+3. Si riempiono le caselle: nomi, cognomi, città, animali, cose, mestieri, colori, frutta e verdura.
+4. Chi finisce preme STOP e gli altri hanno 20 secondi. Se nessuno finisce, il conto parte dopo 3 minuti.
+5. Le parole si scoprono una persona alla volta, una categoria alla volta.
+
+| Parola | Punti |
+|---|---|
+| Valida, scritta solo da te | 10 |
+| Valida, scritta anche da altri | 5 |
+| Vuota, inventata o fuori categoria | 0 |
+
+Singolare e plurale, maschile e femminile dello stesso animale o mestiere contano come la stessa parola.
+
+Il foglio ha 19 lettere: mancano H, Q e quelle straniere. Con D, E, U, Z non si gioca «Colori», con E e G non si gioca «Frutta e verdura»: le parole facili sono troppo poche.
+
+Chi crea la partita può cambiare il numero di lettere (3, 5, 10), i secondi dopo lo STOP (10, 20, 30) e spegnere delle categorie per i più piccoli.
+
+## Controllo delle parole
+
+Ogni parola viene cercata nell'elenco della sua categoria (cartella `parole/`), direttamente sul telefono. Se non c'è vale zero e il gioco dice perché. Nessun elenco è completo: una parola vera ma assente si recupera se almeno metà degli altri giocatori tocca «Vale lo stesso».
+
+Per aggiungere parole di animali, cose, mestieri, colori, frutta o nomi si scrive nei file di `strumenti/a-mano/` e si rilancia `strumenti/costruisci_elenchi.py` con le fonti qui sotto.
+
+## Com'è fatto
+
+Pagine statiche, senza server proprio. I telefoni si parlano attraverso tre server MQTT pubblici (EMQX, HiveMQ, Mosquitto) con messaggi cifrati usando il codice della stanza. Il telefono di chi crea la partita fa da arbitro; se si scollega, subentra un altro giocatore.
+
+Prove: `cd test && npm install && sh prove.sh` (serve Playwright con Chromium).
+
+## Fonti e licenze
+
+- [Wikidata](https://www.wikidata.org) (CC0): nomi, cognomi, città, animali, mestieri
+- [ISTAT](https://www.istat.it) (CC BY), anche tramite [comuni-json](https://github.com/matteocontrini/comuni-json): comuni italiani
+- [paroleitaliane](https://github.com/napolux/paroleitaliane) (MIT): dizionario, nomi e cognomi
+- [MultiWordNet](https://multiwordnet.fbk.eu) (CC BY 3.0), ItalWordNet (ODC-BY) e [WordNet](https://wordnet.princeton.edu) (Princeton University): significato delle parole
+
+Gli elenchi sono stati uniti, filtrati e ridotti alle sole lettere a-z.
+
+Caratteri: Playwrite IT Moderna, Grandstander e Lexend (SIL Open Font License). QR: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) di Kazuhiko Arase (MIT).

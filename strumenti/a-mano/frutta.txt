@@ -1,0 +1,21 @@
+aglio, albicocca, alchechengi, amarena, ananas, anguria, anice, arachide, arancia, arancio, asparago, avocado, anacardo, agretti, acerola, acetosella, alloro, agrumi
+babaco, banana, barbabietola, basilico, bieta, bietola, broccolo, bergamotto, broccoletti, bacche, bamboo, borragine, barba di frate, borlotti
+cachi, carciofo, cardo, carota, carruba, castagna, cavolfiore, cavolo, cavoletti, cavoletto di bruxelles, cavolo nero, ceci, cece, cedro, cetriolo, cicoria, cicerchia, ciliegia, cima di rapa, cime di rapa, cipolla, cipollina, cipollotto, clementina, cocco, cocomero, corbezzolo, crauti, crescione, cappero, chinotto, chicory, catalogna, cavolo cappuccio, carambola, castagne
+dattero, daikon, dragon fruit, durian, dragoncello
+endivia, erba cipollina, erbette, edamame, erbe, erba
+fagiolino, fagiolo, farro, fava, feijoa, fico, fico d'india, finocchio, fragola, fragolina, frutto della passione, funghi, fungo, friarielli, fiori di zucca, frutto del drago
+gelso, germogli, ginepro, giuggiola, goji, grano, granturco, guava, grano saraceno, giuggiole
+indivia, insalata, iceberg, igname, insalatina
+kiwi, kumquat, kaki, kale, karkadè
+lampone, lattuga, lattughino, lenticchia, lichi, litchi, lime, limone, loti, loto, lupini, lupino, limoncella, limetta
+mais, mandarancio, mandarino, mandorla, mango, maracuja, marasca, melagrana, melograno, mela, mela cotogna, melanzana, melone, menta, mirtillo, mora, mirabella, mapo, mela annurca, mangostano, marrone
+nespola, nocciola, noce, noce di cocco, noce pecan, nettarina, navone, nashi, noccioline, nocciolina
+oliva, origano, ortica, okra, oliva nera, ortaggi
+papaya, passiflora, pastinaca, patata, patata dolce, peperone, peperoncino, pera, pesca, pescanoce, pesca noce, pinolo, pisello, pistacchio, platano, pomelo, pomodoro, pomodorino, pompelmo, porcino, porro, prezzemolo, prugna, puntarelle, papaia, percoca, pannocchia, papaccella, pitaya, prugnola
+quinoa, quinto quarto
+rabarbaro, radicchio, rafano, rambutan, rapa, rapanello, ravanello, ribes, riso, rosmarino, rucola, rosa canina, ramolaccio
+salvia, scalogno, scarola, sedano, sedano rapa, soia, sorba, spinaci, spinacio, susina, songino, spinacino, sambuco, santoreggia, sesamo, scorzonera
+taccole, taccola, tamarindo, tarassaco, tarocco, tartufo, timo, topinambur, tangerino, tapioca, tuberi
+uva, uva spina, uva passa, uva fragola, uvetta, uva bianca, uva nera
+valeriana, verza, visciola, verdura, vite
+zucca, zucchina, zucchino, zafferano, zenzero, zibibbo, zizzole

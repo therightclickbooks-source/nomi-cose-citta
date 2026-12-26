@@ -1,0 +1,1 @@
+{"name":"nomi-cose-citta-prove","private":true,"type":"module","scripts":{"regole":"node --test regole.test.mjs","telefoni":"node telefoni.mjs"},"devDependencies":{"aedes":"^0.51.3","ws":"^8.18.0"}}
