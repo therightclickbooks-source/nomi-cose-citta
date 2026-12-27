@@ -123,3 +123,10 @@ test('cambio di capo: vince la regia più recente e il tempo resta giusto', () =
   const t = tavolo(['a', 'b']), n = M.subentra(t.R, 'b', 7000); assert.equal(n.t, t.R.t + 7000); assert.equal(M.migliore(t.R, n), n); assert.equal(M.migliore(n, { ...t.R, rv: 999 }), n);
 });
 test('lettere senza colori o frutta facili: casella spenta', () => { for (const l of 'DEUZ') assert.ok(!attive(M.opzioni().cat, l).includes('colori')); assert.ok(!attive(M.opzioni().cat, 'E').includes('frutta')); assert.equal(attive(M.opzioni().cat, 'M').length, 9); for (const l of 'ENU') assert.ok(!attive(M.opzioni().cat, l).includes('indumenti')); });
+
+test('una stanza nata prima degli indumenti li riceve dalla lettera dopo, se tutti hanno la pagina nuova', () => {
+  const vecchie = M.opzioni().cat.filter(c => !['indumenti', 'colori'].includes(c)), t = tavolo(['a', 'b'], { n: 3, cat: vecchie, cv: 0 }); t.fai('a', { cv: 1 });
+  lettera(t, 'M'); assert.ok(!t.R.op.cat.includes('indumenti'), 'b ha ancora la pagina vecchia'); t.fino('punti'); t.fai('b', { cv: 1 }); assert.ok(!t.R.op.cat.includes('indumenti'), 'mai a metà lettera');
+  t.fino('buca'); t.corri(300); assert.ok(t.R.op.cat.includes('indumenti')); assert.ok(!t.R.op.cat.includes('colori'), 'quella spenta a mano resta spenta'); assert.equal(t.R.op.cv, M.CV);
+  assert.deepEqual(M.spente({ ...t.R, let: 'E' }), ['indumenti', 'frutta']);
+});

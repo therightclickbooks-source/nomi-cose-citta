@@ -50,3 +50,7 @@ Prove: `cd test && npm install && sh prove.sh` (serve Playwright con Chromium).
 Gli elenchi sono stati uniti, filtrati e ridotti alle sole lettere a-z.
 
 Caratteri: Playwrite IT Moderna, Grandstander e Lexend (SIL Open Font License). QR: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) di Kazuhiko Arase (MIT).
+
+## Pubblicare una versione nuova
+
+Aumentare il numero `?v=` in tutte le righe di `index.html`. Le pagine aperte lo controllano e si rinnovano da sole, solo nella schermata iniziale o in stanza, mai mentre si gioca. Se si aggiunge una categoria va aumentato anche `CV` in `js/partita.js` e segnata in `NATE`: così la ricevono anche le stanze già aperte. L'indirizzo con `?nuova` in fondo dimentica la stanza di prima e ne apre una da zero.

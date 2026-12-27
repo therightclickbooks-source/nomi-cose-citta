@@ -12,7 +12,12 @@ export const AMMETTE = ['buca', 'mostra', 'scrivi']; // fasi in cui chi arriva g
 export const T = { buca: 45000, assente: 4000, mostra: 6000, massimo: 180000, raccolta: 5000, prima: 700, resta: 5000, ricorso: 6000, punti: 9000, accordo: 9000, visto: 2800, fermo: 90000 };
 export const passoDi = n => n > 6 ? 700 : 950; // ogni quanto si scopre una parola
 
-export const opzioni = () => ({ cat: CATEGORIE.map(c => c.id), n: 5, conto: 20 });
+/** Generazione delle categorie: sale di uno quando se ne aggiunge una, che va segnata in NATE. */
+export const CV = 1; const NATE = { indumenti: 1 };
+export const opzioni = () => ({ cat: CATEGORIE.map(c => c.id), n: 5, conto: 20, cv: CV });
+/** Una stanza creata prima della categoria nuova la riceve; quelle spente a mano restano spente. */
+const conNuove = o => ({ ...o, cat: CATEGORIE.map(c => c.id).filter(c => o.cat.includes(c) || NATE[c] > (o.cv || 0)), cv: CV });
+export const spente = R => R.op.cat.filter(c => !caselle(R).includes(c));
 export const giro = R => R.g * 100 + R.m; // numero unico di ogni lettera giocata
 export const caselle = R => attive(R.op.cat, R.let);
 // Il foglio (seme, buchi) passa da una partita all'altra: si cambia solo quando sono uscite tutte le lettere.
@@ -112,6 +117,7 @@ export function passo(R, c, salta = false) {
   const da = c.ora - R.t, q = giro(R), rnd = c.rnd || Math.random, verdetto = c.controlla || controlla;
   const st = p => { const s = c.stato(p); return s && s.k === q ? s : null; }, presenti = R.ord.filter(p => c.presente(p.p));
 
+  if ((R.op.cv || 0) < CV && (R.fase === 'sala' || (R.fase === 'buca' && presenti.every(p => c.stato(p.p)?.cv >= CV)))) return avanza(R, { op: conNuove(R.op) });
   if (AMMETTE.includes(R.fase)) { const a = accogli(R, c.arrivi || [], R.m); if (a) return avanza(R, a); }
   if (R.fase === 'buca') {
     const chi = R.ord[R.tu], b = st(chi.p)?.b;

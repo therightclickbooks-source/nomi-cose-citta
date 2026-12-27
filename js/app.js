@@ -23,6 +23,7 @@ const ICONE = {
   indietro: '<svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg>', esci: '<svg viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></svg>',
   true: '<svg viewBox="0 0 24 24"><path d="M4 9.5H7.5L12 5.5V18.5L7.5 14.5H4ZM16 9.5L21 14.5M21 9.5L16 14.5"/></svg>', false: '<svg viewBox="0 0 24 24"><path d="M4 9.5H7.5L12 5.5V18.5L7.5 14.5H4ZM15.5 9Q17.5 12 15.5 15M18.3 6.5Q22 12 18.3 17.5"/></svg>',
 };
+const VERSIONE = new URL(import.meta.url).searchParams.get('v') || '';
 const inProva = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search);
 const ASSENTE = +(inProva && inProva.get('assente')) || 13000; // ms senza notizie prima di considerare uno scollegato
 
@@ -30,6 +31,7 @@ let G = null; // partita in corso
 
 // ───────────────────────── schermate ─────────────────────────
 
+const senza = R => { const l = M.spente(R).map(c => CAT[c].nome); return l.length ? `. Con la ${R.let} non si gioca: ${l.join(', ')}.` : ''; };
 const calma = matchMedia('(prefers-reduced-motion: reduce)');
 let attiva = 'casa';
 function vai(id) { if (attiva === id) return; attiva = id; document.querySelectorAll('.schermo').forEach(s => s.classList.toggle('attivo', s.id === id)); if (id === 'casa') preparaRiprendi(); }
@@ -76,7 +78,7 @@ const codiceBuono = c => c.length === 5 && [...c].every(l => CONSONANTI.includes
 // Lo stesso posto può essere aperto due volte (link riaperto, altro telefono): vale chi ha q più alto.
 // q = passaggi di telefono * TURNI + ora di apertura.
 const TURNI = 1e13, passaggi = q => Math.floor((q || 0) / TURNI);
-function nuovoStato(p, n) { const g = MEM.leggi('gusti') || {}; return { v: 1, p, n, c: M.COLORI[g.c] ? g.c : caso(1, Object.keys(M.COLORI)), s: M.SEGNI.includes(g.s) ? g.s : caso(1, M.SEGNI), r: 1, o: 0, u: 0, k: 0, b: null, st: 0, f: 0, w: null, vo: [], via: 0, z: 0, q: 0, pa: 0, R: null }; }
+function nuovoStato(p, n) { const g = MEM.leggi('gusti') || {}; return { v: 1, p, n, c: M.COLORI[g.c] ? g.c : caso(1, Object.keys(M.COLORI)), s: M.SEGNI.includes(g.s) ? g.s : caso(1, M.SEGNI), r: 1, o: 0, u: 0, k: 0, b: null, st: 0, f: 0, w: null, vo: [], via: 0, z: 0, q: 0, pa: 0, cv: M.CV, R: null }; }
 
 // I dati arrivano da altri telefoni: si accetta solo la forma prevista.
 const eId = x => typeof x === 'string' && /^[a-z0-9]{3,12}$/.test(x), int = (x, a = 0, b = 1e9) => Number.isInteger(x) && x >= a && x <= b, num = x => typeof x === 'number' && Number.isFinite(x);
@@ -93,12 +95,12 @@ function sanaR(R) {
   if (!let_ && !['sala', 'buca'].includes(R.fase)) return null;
   for (const p of ord) { pt[p.p] = Array.isArray(R.pt?.[p.p]) ? R.pt[p.p].filter(x => int(x, 0, 90)).slice(0, 10) : []; if (Array.isArray(R.w?.[p.p])) w[p.p] = R.w[p.p].slice(0, 9).map(x => pulisci(x, 28)); if (int(R.via?.[p.p], 1)) via[p.p] = R.via[p.p]; }
   for (const c of cat) if (Array.isArray(R.es?.[c]) && R.es[c].length === ord.length) es[c] = R.es[c].map(v => ({ a: (v?.a ?? v?.e) ? 1 : 0, e: v?.e ? 1 : 0, k: pulisci(v?.k, 40), q: pulisci(v?.q, 90), f: pulisci(v?.f, 40), r: v?.r ? 1 : 0, b: v?.b ? 1 : 0, s: v?.s ? 1 : 0, o: v?.o === 5 || v?.o === 10 ? v.o : 0 }));
-  const S = { e: R.e, rv: R.rv, k: R.k, g: R.g, m: R.m, fase: R.fase, t: R.t, op: { cat, n: o.n, conto: o.conto }, ord, seme: R.seme, buchi: R.buchi.map(b => [b[0], b[1], b[2]]), let: let_, lett: [...R.lett], tu: R.tu, stop: eId(R.stop) ? R.stop : null, w, es, j: R.j, pt, via, nv: int(R.nv) ? R.nv : 0, tv: num(R.tv) ? R.tv : 0 };
+  const S = { e: R.e, rv: R.rv, k: R.k, g: R.g, m: R.m, fase: R.fase, t: R.t, op: { cat, n: o.n, conto: o.conto, cv: int(o.cv, 0, 99) ? o.cv : 0 }, ord, seme: R.seme, buchi: R.buchi.map(b => [b[0], b[1], b[2]]), let: let_, lett: [...R.lett], tu: R.tu, stop: eId(R.stop) ? R.stop : null, w, es, j: R.j, pt, via, nv: int(R.nv) ? R.nv : 0, tv: num(R.tv) ? R.tv : 0 };
   return R.fase === 'scopri' && (R.j >= M.caselle(S).length || M.caselle(S).some(c => !es[c])) ? null : S;
 }
 function sano(o) {
   if (!o || o.v !== 1 || !eId(o.p) || !int(o.r)) return null;
-  return { v: 1, ...persona(o), r: o.r, o: num(o.o) ? o.o : 0, u: o.u ? 1 : 0, k: int(o.k) ? o.k : 0, b: Array.isArray(o.b) && num(o.b[0]) && num(o.b[1]) ? [o.b[0], o.b[1]] : null, st: o.st ? 1 : 0, f: int(o.f, 0, 9) ? o.f : 0, pa: o.pa ? 1 : 0,
+  return { v: 1, ...persona(o), r: o.r, o: num(o.o) ? o.o : 0, u: o.u ? 1 : 0, k: int(o.k) ? o.k : 0, b: Array.isArray(o.b) && num(o.b[0]) && num(o.b[1]) ? [o.b[0], o.b[1]] : null, st: o.st ? 1 : 0, f: int(o.f, 0, 9) ? o.f : 0, pa: o.pa ? 1 : 0, cv: int(o.cv, 0, 99) ? o.cv : 'pa' in o ? 1 : 0,
     w: Array.isArray(o.w) ? o.w.slice(0, 9).map(x => pulisci(x, 28)) : null, vo: Array.isArray(o.vo) ? o.vo.filter(x => typeof x === 'string' && /^[a-z]{3,12}\/[a-z0-9]{3,12}\/(v|10|5|0)$/.test(x)).slice(0, 120) : [], via: int(o.via, 0, 99) ? o.via : 0, z: o.z === 0 ? 0 : 1, q: int(o.q, 0, 9e15) ? o.q : 0, R: o.R?.k === o.p ? sanaR(o.R) : null };
 }
 
@@ -115,7 +117,7 @@ const turno = () => G.R.ord[G.R.tu];
 async function avvia({ codice, S, R }) {
   const g = G = { codice, S, R, P: new Map(), arrivi: [], scarti: new Map(), linea: [0, 3], da: Date.now(), bozza: MEM.leggi('bozza') || {}, firma: {} };
   if (g.bozza.c !== codice) g.bozza = {};
-  S.z ||= 0; S.pa = 0; S.q = passaggi(S.q) * TURNI + Date.now();
+  S.z ||= 0; S.pa = 0; S.cv = M.CV; S.q = passaggi(S.q) * TURNI + Date.now();
   carica().then(() => G === g && aggiorna()).catch(() => {}); // gli elenchi delle parole si scaricano mentre si aspetta
   vai('sala'); aggiorna();
   try {
@@ -165,7 +167,8 @@ const inSala = () => { const l = G.arrivi.filter(p => presente(p) && G.P.get(p)?
 const contesto = () => ({ ora: Date.now(), stato: statoDi, presente, arrivi: G.arrivi.filter(presente).map(statoDi).filter(s => s.z) });
 
 function guida(salta = false) { // solo il capo
-  if (G.R.fase === 'sala' || (G.R.ord.length > 1 && (!G.linea[0] || Date.now() - G.da < 1500))) return; // senza rete non si va avanti da soli; appena rientrato ascolto prima gli altri
+  if (G.R.fase === 'sala') { if ((G.R.op.cv || 0) < M.CV) { G.R = M.passo(G.R, contesto()) || G.R; pubblica(); } return; } // stanza nata prima di una categoria nuova
+  if (G.R.ord.length > 1 && (!G.linea[0] || Date.now() - G.da < 1500)) return; // senza rete non si va avanti da soli; appena rientrato ascolto prima gli altri
   if (G.R.fase === 'raccolta' && !pronti()) return;
   if (!inGioco(io())) return;
   for (let k = 0; k < 4; k++) { const n = M.passo(G.R, contesto(), salta && !k); if (!n) return; G.R = n; if (G.S.k !== M.giro(n)) return queueMicrotask(aggiorna); pubblica(); }
@@ -196,7 +199,7 @@ const nuovo = (dove, f) => { f = JSON.stringify(f); if (G.firma[dove] === f) ret
 
 // ───────────────────────── stanza ─────────────────────────
 
-const linkStanza = () => location.origin + location.pathname.replace(/index\.html$/, '') + '#' + G.codice;
+const linkStanza = () => location.origin + location.pathname.replace(/index\.html$/, '') + (VERSIONE ? '?v=' + VERSIONE : '') + '#' + G.codice; // con la versione nessun telefono apre una copia vecchia
 function disegnaSala() {
   vai('sala'); const R = G.R, S = G.S, l = inSala(), altri = l.filter(p => p !== io()).map(statoDi), mia = capo();
   // due con lo stesso colore: cambia chi è entrato dopo
@@ -214,7 +217,8 @@ function disegnaSala() {
   }
   if (nuovo('codice', G.codice)) { $('s-codice').textContent = G.codice; const q = qrcode(0, 'M'); q.addData(linkStanza()); q.make(); $('s-qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
   const [n] = G.linea, attesa = Date.now() - G.da;
-  $('s-linea').textContent = !n ? (attesa > 9000 ? 'Non riesco a collegarmi. Controlla la connessione: continuo a provare.' : 'Mi collego…')
+  const fermi = mia ? altri.filter(a => a.cv < M.CV).map(a => a.n) : [];
+  $('s-linea').textContent = fermi.length ? `${elenco(fermi)} ${fermi.length > 1 ? 'hanno la pagina vecchia e non possono' : 'ha la pagina vecchia e non può'} giocare: va chiusa, poi si riapre il link.` : !n ? (attesa > 9000 ? 'Non riesco a collegarmi. Controlla la connessione: continuo a provare.' : 'Mi collego…')
     : !R ? (attesa > 9000 ? 'Nessuno risponde con questo codice. Ricontrolla le lettere e chiedi a chi ti ha invitato di tenere il gioco aperto.' : 'Cerco la stanza…')
     : mia ? (l.length < 2 ? 'Manda il link: chi lo apre entra qui dentro.' : 'Quando ci siete tutti, tocca «Si comincia».') : `Sei dentro. ${statoDi(R.k)?.n || 'Chi ti ha invitato'} fa partire la partita.`;
   $('s-via').hidden = !mia; $('s-via').parentNode.classList.toggle('due', mia); $('s-regole').hidden = !R;
@@ -304,7 +308,7 @@ function disegnaBuca() {
     $('b-titolo').textContent = mostra ? (mio ? 'Hai preso la lettera' : `${chi.n} ha preso la lettera`) : mio ? 'Tocca a te: buca il foglio!' : presente(chi.p) ? `${chi.n} sta per bucare il foglio` : `${chi.n} non risponde: un attimo`;
   }
   const scoperta = mostra && dt > 1700; $('b-lettera').hidden = !scoperta;
-  if (scoperta) { $('b-lettera').firstChild.textContent = R.let; $('b-lettera').lastChild.textContent = `Pronti con le dita: si parte tra ${Math.max(1, Math.ceil((M.T.mostra - dt) / 1000))}`; }
+  if (scoperta) { $('b-lettera').firstChild.textContent = R.let; $('b-lettera').lastChild.textContent = `Pronti con le dita: si parte tra ${Math.max(1, Math.ceil((M.T.mostra - dt) / 1000))}${senza(R)}`; }
   const prima = R.buchi.slice(0, mostra ? -1 : undefined); $('b-uscite').hidden = scoperta;
   if (nuovo('uscite', [prima, R.m, R.let, mio && !mostra])) { $('b-uscite').classList.toggle('tante', prima.length > 7); $('b-uscite').replaceChildren(...(mio && !mostra ? [el('p', '', 'Trascina la matita dove vuoi e alza il dito per bucare.')] : []), el('span', '', `Lettera ${R.m + 1} di ${R.op.n}, stanza ${G.codice}${prima.length ? '. Già uscite:' : R.let && !mostra ? '. Foglio nuovo: sono uscite tutte!' : ''}`), ...prima.map(b => el('i', '', b[2]))); }
 }
@@ -474,6 +478,19 @@ function daIndirizzo() {
   const d = recente(MEM.leggi('partita')); if (d?.codice === c) riprendi(d); else apriEntra(c); return true;
 }
 addEventListener('hashchange', daIndirizzo);
+// Se è uscita una versione nuova la pagina si rinnova da sola, ma mai mentre si gioca: solo all'inizio o in stanza.
+let uscita = '';
+async function cercaNuova() { try { const t = await (await fetch(`${location.pathname}?controllo=${Date.now()}`, { cache: 'no-store' })).text(), v = t.match(/app\.js\?v=(\d+)/)?.[1]; if (+v > +VERSIONE) uscita = v; } catch { /* senza rete si riprova dopo */ } rinnova(); }
+function rinnova() {
+  if (!uscita || document.visibilityState !== 'visible' || MEM.leggi('rinnovata', 'sessionStorage') === uscita || !(G ? !G.R || G.R.fase === 'sala' : attiva === 'casa')) return;
+  MEM.scrivi('rinnovata', uscita, 'sessionStorage'); const u = new URL(location); u.searchParams.set('v', uscita); location.replace(u);
+}
+cercaNuova(); setInterval(cercaNuova, 10 * 60e3); setInterval(rinnova, 4000); document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && cercaNuova());
+
+// …/?nuova dimentica la stanza di prima e ne apre una da zero
+const daZero = new URLSearchParams(location.search).has('nuova');
+if (daZero) { const u = new URL(location); u.searchParams.delete('nuova'); u.hash = ''; history.replaceState(null, '', u); dimentica(); }
 const qui = recente(MEM.leggi('partita', 'sessionStorage'));
 if (qui && (!location.hash || location.hash.slice(1).toUpperCase() === qui.codice)) riprendi(qui); else if (!daIndirizzo()) preparaRiprendi();
+if (daZero) $('v-crea').click();
 window.__ncc = { get G() { return G; }, M, posti }; // usato solo dalle prove automatiche
